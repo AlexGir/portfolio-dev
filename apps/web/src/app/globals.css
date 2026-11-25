@@ -1,0 +1,487 @@
+@import 'tailwindcss';
+
+/* Dark mode driven by a `.dark` class on <html> (set by ThemeScript). */
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /*
+   * Cool near-white, near-black, and a deep signal green. The green exists in
+   * three roles rather than one value: no single tone is accessible in every
+   * context, so each gets the job it can actually do. Every ratio below was
+   * measured, not estimated.
+   *
+   * Deliberately a different family from the violet of the product design site
+   * (alexandregiraud.tech): the two sites share a layout system and must read
+   * as siblings, not as the same site with different words.
+   */
+  --color-bg: #f2f4f3;
+  --color-fg: #0b0f0e; /* 17.46:1 on the stock */
+  --color-muted: #525d59; /* 6.19:1 */
+  --color-border: #d9dedc;
+  --color-rule: #0b0f0e;
+  --color-surface: #e7ebe9;
+
+  --color-accent: #088057; /* display, and usable beyond it — 4.96:1 with white */
+  --color-accent-strong: #066b48; /* solid surfaces carrying text — 6.55:1 with white */
+  --color-accent-text: #07754f; /* small text on the stock — 5.18:1 */
+  --color-accent-fg: #ffffff;
+
+  /*
+   * Four rotating inks for the stack counters and their chips, so the section
+   * reads as a colour system rather than a list. The quartet is borrowed from
+   * syntax highlighting — keyword, type, constant, string — which is the one
+   * palette convention a developer reads without a legend. Each clears 9:1
+   * with `--ink-fg`, so they can be filled under text and not just used as
+   * decoration.
+   */
+  --color-ink-1: #34d399;
+  --color-ink-2: #38bdf8;
+  --color-ink-3: #fbbf24;
+  --color-ink-4: #f0abfc;
+  --color-ink-fg: #0b0f0e;
+}
+
+.dark {
+  --color-bg: #080c0b;
+  --color-fg: #f2f4f3; /* 17.8:1 */
+  --color-muted: #949f9b; /* 7.2:1 */
+  --color-border: #1e2724;
+  --color-rule: #f2f4f3;
+  --color-surface: #111715;
+
+  /* On the near-black, one lighter green covers the solid roles at 7.75:1. */
+  --color-accent: #10b981;
+  --color-accent-strong: #10b981;
+  --color-accent-text: #34d399; /* 10.23:1 */
+  --color-accent-fg: #080c0b;
+
+  /* The inks always carry near-black text, so only that flips. */
+  --color-ink-fg: #080c0b;
+}
+
+/*
+ * Display voice. Kept as variables rather than inlined so the whole type scale
+ * moves together when it is retuned.
+ */
+:root {
+  --display-tracking-xl: -0.05em;
+  --display-tracking-lg: -0.04em;
+  --display-tracking-md: -0.03em;
+  --display-tracking-sm: -0.02em;
+  --display-weight: 700;
+  --eyebrow-tracking: 0.22em;
+  --grain-opacity: 0.22;
+  --rule-width: 2px;
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Expressive front door
+ * ---------------------------------------------------------------------------
+ * The homepage gets scale, colour and one asymmetry; the case study pages, the
+ * surface a visitor actually reads, stay strictly on the grid.
+ *
+ * These rules are unlayered on purpose: an unlayered rule outranks Tailwind's
+ * utility layer whatever its specificity, which is what lets them restyle
+ * components from here instead of threading classes through the markup. The
+ * trade is that they lean on class names that are in the HTML
+ * (`.grain`, `li.group`), so a component rewritten with different utilities
+ * would silently drop out. They are kept few and grouped here for that reason.
+ */
+
+/*
+ * The four inks rotate down the list. The ink is set once on each group item
+ * and inherits, so the counter and that group's skill chips always agree.
+ * `.reveal-group` is the outer list's own class and is what distinguishes it
+ * from the nested skill lists, which must not rotate on their own index.
+ */
+#stack .reveal-group > li {
+  --ink: var(--color-ink-1);
+}
+#stack .reveal-group > li:nth-child(4n + 2) {
+  --ink: var(--color-ink-2);
+}
+#stack .reveal-group > li:nth-child(4n + 3) {
+  --ink: var(--color-ink-3);
+}
+#stack .reveal-group > li:nth-child(4n) {
+  --ink: var(--color-ink-4);
+}
+
+/* The expertise index reads as a filled counter, not a small numeral. */
+#stack .numeral {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--color-ink-fg);
+  font-weight: 700;
+}
+
+/* Skill chips pick up their group's ink. */
+#stack li li {
+  border-radius: 999px;
+  border-color: var(--ink);
+}
+
+/*
+ * Code samples.
+ *
+ * No syntax highlighter: a portfolio that ships a 40 kB tokenizer to colour
+ * twelve lines of TypeScript has made the wrong trade. The sample is a plain
+ * `<pre>`, so it is copyable, selectable and legible with CSS disabled; the
+ * mono face and the filename header carry the "this is code" signal instead.
+ *
+ * `overflow-x: auto` rather than wrapping: a wrapped line of code is a line
+ * that reads wrong, and the samples are kept short enough that the scrollbar
+ * is a last resort on a phone.
+ */
+.code-sample pre {
+  overflow-x: auto;
+  tab-size: 2;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 639px) {
+  .code-sample pre {
+    font-size: 0.75rem;
+  }
+}
+
+/* The hero's accent field, present enough to read as a colour, not a tint. */
+.blur-3xl {
+  opacity: 0.4;
+}
+
+/*
+ * The name at display scale, breaking one column into the label margin. Scoped
+ * to the hero (`section.grain`) so the /work title, which sits in a plain
+ * container with no margin to bleed into, is untouched.
+ */
+.display-xl {
+  font-size: clamp(2.75rem, 8.5vw, 6.5rem);
+}
+
+@media (min-width: 1024px) {
+  section.grain .display-xl {
+    margin-left: -2.5rem;
+  }
+}
+
+/*
+ * Project covers alternate side to side, which makes the list read as a
+ * sequence of objects rather than rows. Below `sm` the card is a single stacked
+ * column, so the override only applies once the two-column layout exists.
+ *
+ * The cover keeps its 17rem width up to `2xl`, deliberately. Widening it
+ * earlier squeezes the summary beside it: measured at 1280px, a 21rem cover
+ * drops that paragraph to ~46 characters per line, well under a comfortable
+ * measure, and this is the block a visitor reads before deciding to open a case
+ * study. The section is indented by 13.5rem from `lg`, so the room only exists
+ * on a genuinely wide screen.
+ */
+@media (min-width: 640px) {
+  li.group:nth-child(even) > a {
+    grid-template-columns: 1fr minmax(0, 17rem);
+  }
+
+  li.group:nth-child(even) > a > div:first-child {
+    order: 2;
+  }
+}
+
+@media (min-width: 1536px) {
+  li.group > a {
+    grid-template-columns: minmax(0, 22rem) 1fr;
+  }
+
+  li.group:nth-child(even) > a {
+    grid-template-columns: 1fr minmax(0, 22rem);
+  }
+}
+
+/*
+ * Decision tables below `sm`.
+ *
+ * Three columns of prose are unreadable at 325px, and scrolling them sideways
+ * is worse: a comparison you cannot see whole stops being a comparison. So each
+ * row becomes a block, titled by its option, with the other cells introduced by
+ * their column name. The table keeps its explicit ARIA roles (see
+ * `decision-table.tsx`), which is what stops `display: block` from stripping
+ * the structure for screen readers.
+ */
+@media (max-width: 639px) {
+  .decision-table table,
+  .decision-table tbody,
+  .decision-table tr,
+  .decision-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .decision-table thead {
+    display: none;
+  }
+
+  .decision-table tr {
+    padding-block: 0.75rem;
+  }
+
+  .decision-table td {
+    padding: 0.375rem 0;
+  }
+
+  /* The first cell names the option, so it titles the block and needs no label. */
+  .decision-table td:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Editorial display type: tight, optically balanced at large sizes. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /*
+   * Cesure automatique sur les ecrans etroits uniquement.
+   *
+   * Sous 640px une ligne fait 35 a 45 caracteres : sans cesure, un mot long
+   * ("personnalisables", "recommandations") laisse un trou beant en fin de
+   * ligne. Au-dela, la mesure est assez large pour que le drapeau soit propre
+   * sans couper les mots, et des cesures y seraient du bruit.
+   *
+   * `lang="fr"` sur <html> fournit au navigateur le bon dictionnaire.
+   * Le texte n'est jamais justifie : sans controle fin de la cesure, la
+   * justification cree des rivieres blanches.
+   */
+  @media (max-width: 639px) {
+    p,
+    li,
+    dd,
+    blockquote,
+    figcaption {
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /*
+   * Monospaced label ("kicker"). Mono rather than small-caps sans: it echoes
+   * the labels on the design boards themselves, and it reads as a system
+   * annotation rather than decoration.
+   */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+  }
+
+  /*
+   * Display type scale. Fluid rather than stepped: an editorial layout wants
+   * large type, but a fixed `text-8xl` that reads well at 1600px is oppressive
+   * on a 1280px laptop. `clamp()` ties each step to the viewport so the same
+   * scale works from a phone to a wide screen without breakpoint jumps.
+   */
+  .display-xl {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: var(--display-weight);
+    line-height: 0.96;
+    letter-spacing: var(--display-tracking-xl);
+  }
+
+  .display-lg {
+    font-size: clamp(1.875rem, 4.4vw, 3.25rem);
+    font-weight: var(--display-weight);
+    line-height: 1.03;
+    letter-spacing: var(--display-tracking-lg);
+  }
+
+  .display-md {
+    font-size: clamp(1.625rem, 3.2vw, 2.375rem);
+    font-weight: var(--display-weight);
+    line-height: 1.1;
+    letter-spacing: var(--display-tracking-md);
+  }
+
+  .display-sm {
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: var(--display-weight);
+    line-height: 1.2;
+    letter-spacing: var(--display-tracking-sm);
+  }
+
+  /* Oversized editorial numeral, e.g. the process step index. */
+  .numeral {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  /* A heavy full-bleed rule — the main structural device of the layout. */
+  .rule-strong {
+    border-top: var(--rule-width) solid var(--color-rule);
+  }
+
+  /* Subtle paper grain so flat colour fields don't look like plain CSS. */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .dark .grain::before {
+    opacity: calc(var(--grain-opacity) * 0.75);
+  }
+
+  /*
+   * Pure-CSS entrance animation (no JS animation library): the browser's
+   * style/paint pipeline runs this independently of hydration timing, so
+   * content can never get stuck invisible the way a JS-driven "animate on
+   * mount" can if an effect fails to fire. `both` keeps the element in its
+   * `from` state for the (optional) delay, then holds the `to` state forever.
+   */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /*
+   * Scroll-triggered reveal, as pure progressive enhancement.
+   *
+   * `animation-timeline: view()` is driven entirely by the compositor: there is
+   * no observer, no hydration step and no JS at all, so it cannot leave content
+   * stuck at opacity 0 — the failure mode that got framer-motion removed from
+   * this app (see CHANGELOG, PR #6). Browsers without support simply skip the
+   * @supports block and render the content in its final state.
+   */
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /*
+       * Range tuning, the whole difficulty of a scroll-driven reveal:
+       *
+       * - Ending in `entry` (entry 100% = the element's bottom edge reaching
+       *   the viewport's bottom edge) finishes the fade while the block is
+       *   still hugging the bottom of the screen. Technically correct,
+       *   practically invisible — you never catch it.
+       * - Ending in `cover` lets the fade play while the block travels up into
+       *   reading position, which is what actually reads as an animation. The
+       *   catch is that an element at the very bottom of a document can never
+       *   reach a late `cover` percentage, and would stay half-transparent for
+       *   good. 32% is early enough that the site footer below the last
+       *   section guarantees completion — verified against real layout at
+       *   maximum scroll on every page, which is the only way to know.
+       *
+       * Only short blocks get `.reveal`: on an element taller than the
+       * viewport the fade stretches over its whole height and drags, so tall
+       * containers reveal their heading instead of themselves.
+       */
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
+      }
+
+      /* Children of a .reveal-group stagger as the group scrolls into view. */
+      .reveal-group > * {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+      .reveal-group > *:nth-child(2) {
+        animation-range: entry 0% cover 36%;
+      }
+      .reveal-group > *:nth-child(3) {
+        animation-range: entry 0% cover 42%;
+      }
+      .reveal-group > *:nth-child(n + 4) {
+        animation-range: entry 0% cover 48%;
+      }
+    }
+  }
+}

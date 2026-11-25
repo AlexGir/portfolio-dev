@@ -1,0 +1,58 @@
+# Production stack for the Hostinger VPS.
+# Run from the repo root: docker compose -f infra/compose.prod.yaml up -d --build
+# Expects infra/.env to exist (copy infra/prod.env.example) and DNS for
+# dev.alexandregiraud.tech / api.dev.alexandregiraud.tech pointed at this host.
+#
+# TLS and routing are handled by the Traefik instance already running on this
+# VPS for the other projects (network_mode: host, Docker label discovery, cert
+# resolver "letsencrypt"). This stack runs no proxy of its own and binds no
+# port: it only exposes labels for that Traefik to pick up. Two proxies cannot
+# share 80/443, and the other stacks were there first.
+#
+# There is no database and no analytics service here on purpose:
+#   - this site stores nothing, so a Postgres would be a container to back up
+#     and patch for no rows;
+#   - audience measurement reuses the Umami already running at
+#     analytics.alexandregiraud.tech, with a second website registered in it.
+#     A second Umami would mean a second database and a second login for the
+#     same two sites.
+#
+# Router names are prefixed `devfolio-` because Traefik's router namespace is
+# shared with every other stack on this host.
+
+name: devfolio-prod
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.devfolio-api.rule=Host(`api.dev.alexandregiraud.tech`)
+      - traefik.http.routers.devfolio-api.entrypoints=websecure
+      - traefik.http.routers.devfolio-api.tls.certresolver=letsencrypt
+      - traefik.http.services.devfolio-api.loadbalancer.server.port=4000
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.dev.alexandregiraud.tech}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://dev.alexandregiraud.tech}
+        # Inlined into the client bundle at build time. Empty until the site is
+        # registered in Umami: nothing is loaded and no request is made.
+        NEXT_PUBLIC_UMAMI_SRC: ${NEXT_PUBLIC_UMAMI_SRC:-}
+        NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
+    restart: unless-stopped
+    depends_on:
+      - api
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.devfolio-web.rule=Host(`dev.alexandregiraud.tech`)
+      - traefik.http.routers.devfolio-web.entrypoints=websecure
+      - traefik.http.routers.devfolio-web.tls.certresolver=letsencrypt
+      - traefik.http.services.devfolio-web.loadbalancer.server.port=3000
