@@ -8,10 +8,11 @@
  *
  * Written to be read, not to impress. Short paragraphs, plain words, one idea
  * at a time, and no source excerpts: a case study is where you explain what
- * you decided and why, and the repository is where someone reads the code.
+ * you decided and why, not where someone reads your code.
  *
  * Every figure comes from a measurement or from the repository itself. If a
- * number cannot be sourced it does not go in.
+ * number cannot be sourced it does not go in. The repositories themselves are
+ * not linked for now, so nothing here may depend on the reader opening one.
  */
 
 export interface CaseStudyMeta {
@@ -58,7 +59,7 @@ export interface CaseStudy {
   meta: CaseStudyMeta;
   /** The technologies the project actually runs on, shown up front. */
   stack: string[];
-  /** Repository, live URL, or nothing when the code is not public. */
+  /** Live URL, or nothing when there is nothing public to show. */
   links?: ProjectLink[];
   /** Why there is no link, when there is none and that needs saying. */
   linksNote?: string;
@@ -106,10 +107,7 @@ export const caseStudies: CaseStudy[] = [
       'Docker',
       'pnpm + Turborepo',
     ],
-    links: [
-      { label: 'Code sur GitHub', href: 'https://github.com/AlexGir/portfolio-platform' },
-      { label: 'Le site en production', href: 'https://alexandregiraud.tech' },
-    ],
+    links: [{ label: 'Le site en production', href: 'https://alexandregiraud.tech' }],
     overview: {
       problem: [
         "La plupart des portfolios de développeur sont une page mise en ligne en un clic chez un hébergeur qui s'occupe de tout le reste. Je voulais tenir moi-même la partie qu'on ne voit pas : une base, des comptes, un serveur.",
@@ -195,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Étapes manuelles au déploiement', value: '0' },
     ],
     closing:
-      "Le site tourne depuis septembre 2026, avec sa base, son API et son formulaire de contact. Le code est public : c'est la façon la plus directe de vérifier ce qui est décrit ici.",
+      "Le site tourne depuis septembre 2026, avec sa base, son API et son formulaire de contact. Je peux faire une revue du dépôt de vive voix, c'est ce qui montre le mieux comment il est construit.",
   },
   {
     slug: 'lecteur-livres-audio',

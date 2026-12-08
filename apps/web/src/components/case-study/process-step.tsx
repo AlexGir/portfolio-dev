@@ -9,7 +9,7 @@ import { RichText } from '../ui/rich-text';
  * It used to carry a bullet callout and a source excerpt as well. Both are
  * gone: stacked on every step they turned the page into a specification, and
  * a case study is where you say what you decided, not where someone reads
- * your code. The repository is linked for that.
+ * your code.
  */
 export function ProcessStep({ step }: { step: ProcessStepData }) {
   return (

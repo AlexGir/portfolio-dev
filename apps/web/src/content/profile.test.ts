@@ -57,16 +57,19 @@ describe('profile content', () => {
     for (const social of profile.socials) {
       expect(social.label).not.toBe('');
       expect(social.href).toMatch(/^https:\/\//);
-      // A placeholder like "https://github.com/" is worse than no link at all:
-      // it looks deliberate and leads nowhere.
+      // A placeholder like "https://www.linkedin.com/" is worse than no link
+      // at all: it looks deliberate and leads nowhere.
       const { pathname } = new URL(social.href);
       expect(pathname.replace(/\/$/, ''), `${social.label} has no profile path`).not.toBe('');
     }
   });
 
-  it('links GitHub, which is the one artefact this profile is judged on', () => {
-    const labels = profile.socials.map((social) => social.label);
-    expect(labels).toContain('GitHub');
+  it('does not link a code host for now, by decision', () => {
+    // The repositories stay unlinked until they are worth showing. The test is
+    // here so putting one back is a deliberate edit rather than a slip.
+    for (const social of profile.socials) {
+      expect(social.href).not.toMatch(/github\.com|gitlab\.com|bitbucket\.org/);
+    }
   });
 
   it('cross-links the product design portfolio', () => {

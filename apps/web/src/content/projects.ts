@@ -9,7 +9,7 @@
  * this site is about the engineering.
  *
  * Nothing here is written to impress. If a sentence cannot be backed in an
- * interview, in front of the code or the repository, it does not go in.
+ * interview, in front of the code, it does not go in.
  */
 
 export interface ProjectLink {
@@ -69,10 +69,7 @@ export const projects: Project[] = [
       'Playwright',
       'Docker',
     ],
-    links: [
-      { label: 'Code sur GitHub', href: 'https://github.com/AlexGir/portfolio-platform' },
-      { label: 'Le site en production', href: 'https://alexandregiraud.tech' },
-    ],
+    links: [{ label: 'Le site en production', href: 'https://alexandregiraud.tech' }],
     caseStudy: 'monorepo-en-production',
   },
   {

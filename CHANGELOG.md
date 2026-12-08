@@ -53,9 +53,15 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Études de cas réécrites plus court et en français plus simple : paragraphes resserrés,
   moins de termes techniques empilés par phrase, quatre étapes par étude au lieu de cinq et
   six. Les extraits de code et les encadrés à puces sont retirés, avec le composant
-  `CodeSample` : une étude de cas explique une décision, le dépôt donne le code.
+  `CodeSample` : une étude de cas explique une décision, elle ne donne pas à lire le code.
 - Le projet personnel s'appelle `alexandregiraud.tech` et non plus `portfolio-platform` :
   un nom de dépôt n'est pas un nom de projet.
+- **Plus aucun lien GitHub sur le site**, pour l'instant : le compte disparaît de
+  `profile.socials`, donc du hero, de la section contact et du pied de page, et les liens
+  « Code sur GitHub » quittent le projet et son étude de cas. Le CTA du header devient
+  « Me contacter », et « Contact » sort de la navigation pour ne pas y figurer deux fois.
+  Un test vérifie qu'aucun lien social ne pointe vers un hébergeur de code, pour qu'un
+  retour en arrière soit un choix et non un oubli.
 
 - **Accueil en une seule page, lu comme un CV.** L'ordre devient profil, compétences,
   expériences, projets, recommandations, FAQ, contact. Les compétences passent en deuxième

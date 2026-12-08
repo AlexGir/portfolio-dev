@@ -92,10 +92,7 @@ export const profile: Profile = {
     "Je travaille en TypeScript strict du modèle de données à l'interface, avec Next.js et Express, PostgreSQL via Prisma, et des tests écrits en même temps que le code. Mon master d'informatique à Paris-Saclay était spécialisé en interaction homme-machine, ce qui me sert surtout à discuter une maquette sans traducteur et à savoir ce qu'elle coûtera à construire.",
   ],
   email: 'alexandre.giraud1995@gmail.com',
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/AlexGir' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexandre-giraud-072624142' },
-  ],
+  socials: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexandre-giraud-072624142' }],
   otherPortfolio: {
     label: 'Portfolio product design',
     href: 'https://alexandregiraud.tech',

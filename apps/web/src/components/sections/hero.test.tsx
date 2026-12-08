@@ -31,13 +31,10 @@ describe('<Hero />', () => {
     }
   });
 
-  it('offers contact first and the code second', () => {
+  it('offers contact first, then the work', () => {
     render(<Hero />);
     expect(screen.getByRole('link', { name: 'Me contacter' })).toHaveAttribute('href', '#contact');
-    expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
-      'href',
-      'https://github.com/AlexGir',
-    );
+    expect(screen.getByRole('link', { name: /Voir les projets/ })).toHaveAttribute('href', '#work');
   });
 });
 

@@ -43,10 +43,13 @@ test.describe('portfolio landing', () => {
     await expect(html).toHaveClass(/dark/);
   });
 
-  test('points at GitHub, which is the artefact this profile is judged on', async ({ page }) => {
+  test('keeps contact reachable from the header at any scroll position', async ({ page }) => {
     await page.goto('/');
-    const github = page.getByRole('link', { name: /GitHub/ }).first();
-    await expect(github).toHaveAttribute('href', 'https://github.com/AlexGir');
+    await page.getByRole('navigation', { name: 'Navigation principale' }).scrollIntoViewIfNeeded();
+    const cta = page
+      .getByRole('navigation', { name: 'Navigation principale' })
+      .getByRole('link', { name: 'Me contacter' });
+    await expect(cta).toHaveAttribute('href', '/#contact');
   });
 
   test('cross-links the product design portfolio', async ({ page }) => {

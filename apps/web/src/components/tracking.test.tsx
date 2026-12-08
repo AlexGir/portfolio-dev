@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/react';
 import { SiteFooter } from './site-footer';
+import { SiteHeader } from './site-header';
 import { Hero } from './sections/hero';
 
 /**
@@ -25,21 +26,29 @@ describe('evenements Umami', () => {
     expect(tagged.filter((t) => t.event === 'reseau-ouvert').length).toBeGreaterThan(0);
   });
 
-  it('marque le CTA et le lien GitHub du hero', () => {
+  it('marque les deux CTA et le reseau du hero', () => {
     const { container } = render(<Hero />);
     const tagged = events(container);
 
     expect(tagged.map((t) => t.event)).toContain('cta-projets');
+    expect(tagged.map((t) => t.event)).toContain('cta-contact');
     expect(tagged).toContainEqual({ event: 'reseau-ouvert', source: 'hero' });
   });
 
-  it('nomme le reseau ouvert, pour distinguer GitHub de LinkedIn', () => {
+  it('distingue le CTA du header de celui du hero par sa source', () => {
+    const { container } = render(<SiteHeader />);
+    const tagged = events(container);
+
+    expect(tagged).toContainEqual({ event: 'cta-contact', source: 'header' });
+  });
+
+  it('nomme le reseau ouvert, pour ne pas compter des clics anonymes', () => {
     const { container } = render(<SiteFooter />);
     const reseaux = [...container.querySelectorAll('[data-umami-event="reseau-ouvert"]')].map(
       (el) => el.getAttribute('data-umami-event-reseau'),
     );
 
-    expect(reseaux).toContain('GitHub');
+    expect(reseaux).toContain('LinkedIn');
     expect(reseaux.every((nom) => nom && nom !== '')).toBe(true);
   });
 

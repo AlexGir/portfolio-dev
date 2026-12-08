@@ -17,9 +17,14 @@ describe('<SiteHeader />', () => {
   it('keeps every nav entry reachable, underline or not', () => {
     render(<SiteHeader />);
     const nav = screen.getByRole('navigation', { name: 'Navigation principale' });
-    for (const label of ['Compétences', 'Parcours', 'Projets', 'Contact']) {
+    for (const label of ['Compétences', 'Parcours', 'Projets']) {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     }
     expect(nav).toBeInTheDocument();
+  });
+
+  it('keeps contact as the one CTA, not a fifth nav link', () => {
+    render(<SiteHeader />);
+    expect(screen.getByRole('link', { name: 'Me contacter' })).toHaveAttribute('href', '/#contact');
   });
 });

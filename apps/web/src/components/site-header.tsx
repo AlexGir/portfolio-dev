@@ -10,17 +10,14 @@ import { ThemeToggle } from './theme-toggle';
  * nav that reorders it makes the reader lose their place. Skills first: it is
  * the section a technical recruiter checks before deciding to read on.
  *
- * The header CTA is GitHub rather than a CV, since for this profile the
- * readable artefact is the code.
+ * Contact is the CTA rather than a nav link, so the one action a recruiter
+ * takes stays reachable from any scroll position without being listed twice.
  */
 const NAV = [
   { href: '/#stack', label: 'Compétences' },
   { href: '/#parcours', label: 'Parcours' },
   { href: '/#work', label: 'Projets' },
-  { href: '/#contact', label: 'Contact' },
 ] as const;
-
-const GITHUB = 'https://github.com/AlexGir';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -47,17 +44,14 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noreferrer"
-            data-umami-event="reseau-ouvert"
-            data-umami-event-reseau="GitHub"
+          <Link
+            href="/#contact"
+            data-umami-event="cta-contact"
             data-umami-event-source="header"
             className="eyebrow bg-accent-strong px-3.5 py-2 text-accent-fg transition-transform duration-200 hover:-translate-y-0.5"
           >
-            GitHub ↗
-          </a>
+            Me contacter
+          </Link>
           <ThemeToggle />
         </nav>
 
@@ -93,18 +87,15 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/#contact"
               onClick={() => setOpen(false)}
-              data-umami-event="reseau-ouvert"
-              data-umami-event-reseau="GitHub"
+              data-umami-event="cta-contact"
               data-umami-event-source="menu-mobile"
               className="py-2 text-sm font-medium text-accent-text dark:text-accent"
             >
-              Voir mon GitHub ↗
-            </a>
+              Me contacter
+            </Link>
           </Container>
         </nav>
       ) : null}

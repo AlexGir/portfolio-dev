@@ -44,10 +44,10 @@ test.describe('case studies', () => {
     expect(response?.status()).toBe(404);
   });
 
-  test('a public project links its repository', async ({ page }) => {
+  test('a shipped project links the site it runs on', async ({ page }) => {
     await page.goto('/work/monorepo-en-production');
-    const repo = page.getByRole('link', { name: /Code sur GitHub/ });
-    await expect(repo).toHaveAttribute('href', 'https://github.com/AlexGir/portfolio-platform');
+    const live = page.getByRole('link', { name: /Le site en production/ });
+    await expect(live).toHaveAttribute('href', 'https://alexandregiraud.tech');
   });
 
   test('a project with no public code says why instead of going silent', async ({ page }) => {
