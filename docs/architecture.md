@@ -53,8 +53,8 @@ CORS.
 ## Décisions structurantes
 
 **Le contenu est du code.** Tout le texte public vit dans `apps/web/src/content/*.ts`, typé,
-avec des tests d'invariants (slugs uniques, étapes numérotées de 01, extraits de code
-légendés, lien de projet présent ou absence justifiée). Un CMS ajouterait une base, un cache
+avec des tests d'invariants (slugs uniques, étapes numérotées de 01, lien de projet présent
+ou absence justifiée, étude de cas référencée par un projet). Un CMS ajouterait une base, un cache
 et une latence pour un contenu que son auteur modifie dans son éditeur.
 
 **Les variables d'environnement du formulaire de contact sont optionnelles.** Les rendre
@@ -67,9 +67,9 @@ directe.
 pilotée en JavaScript peut laisser du contenu invisible si elle ne se déclenche pas, ce qui
 est arrivé sur le premier site avec framer-motion.
 
-**Aucun colorateur syntaxique.** Les extraits de code des études de cas sont des `<pre>`
-bruts : la police mono et l'en-tête de fichier portent le signal, et le code reste
-sélectionnable, copiable et lisible sans CSS.
+**Aucun extrait de code dans les études de cas.** Une étude de cas sert à expliquer ce qui
+a été décidé ; le dépôt sert à lire le code. Empiler les deux donne une page qui se lit
+comme une spécification, et personne ne lit douze lignes de TypeScript sur un portfolio.
 
 ## Déploiement
 

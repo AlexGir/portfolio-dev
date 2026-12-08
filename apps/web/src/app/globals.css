@@ -121,32 +121,6 @@
   border-color: var(--ink);
 }
 
-/*
- * Code samples.
- *
- * No syntax highlighter: a portfolio that ships a 40 kB tokenizer to colour
- * twelve lines of TypeScript has made the wrong trade. The sample is a plain
- * `<pre>`, so it is copyable, selectable and legible with CSS disabled; the
- * mono face and the filename header carry the "this is code" signal instead.
- *
- * `overflow-x: auto` rather than wrapping: a wrapped line of code is a line
- * that reads wrong, and the samples are kept short enough that the scrollbar
- * is a last resort on a phone.
- */
-.code-sample pre {
-  overflow-x: auto;
-  tab-size: 2;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 639px) {
-  .code-sample pre {
-    font-size: 0.75rem;
-  }
-}
-
 /* The hero's accent field, present enough to read as a colour, not a tint. */
 .blur-3xl {
   opacity: 0.4;

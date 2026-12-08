@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { caseStudies, getCaseStudy } from './case-studies';
-import type { CodeSample } from './case-studies';
-
-function allCodeSamples(): CodeSample[] {
-  return caseStudies.flatMap((study) =>
-    study.steps.flatMap((step) => (step.code ? [step.code] : [])),
-  );
-}
 
 describe('case studies content', () => {
   it('has unique, url-safe slugs', () => {
@@ -57,38 +50,6 @@ describe('case studies content', () => {
     for (const study of caseStudies) {
       const indexes = study.steps.map((step) => step.index);
       expect(indexes).toEqual(indexes.map((_, i) => String(i + 1).padStart(2, '0')));
-    }
-  });
-
-  it('every step detail (when present) has at least one bullet', () => {
-    for (const study of caseStudies) {
-      for (const step of study.steps) {
-        if (step.detail) {
-          expect(step.detail.heading).not.toBe('');
-          expect(step.detail.bullets.length).toBeGreaterThan(0);
-        }
-      }
-    }
-  });
-
-  it('gives every code sample a locatable filename and a caption that explains it', () => {
-    const samples = allCodeSamples();
-    expect(samples.length, 'a developer portfolio with no code shown').toBeGreaterThan(0);
-
-    for (const sample of samples) {
-      expect(sample.filename).toMatch(/^[\w./[\]-]+\.\w+$/);
-      expect(sample.language).not.toBe('');
-      expect(sample.code.trim().length).toBeGreaterThan(20);
-      // A caption that only repeats the label teaches nothing: the point of the
-      // excerpt is what to look at in it.
-      expect(sample.caption.length, `caption too short: ${sample.filename}`).toBeGreaterThan(40);
-    }
-  });
-
-  it('keeps code samples short enough to be read rather than skipped', () => {
-    for (const sample of allCodeSamples()) {
-      const lines = sample.code.split('\n').length;
-      expect(lines, `${sample.filename} is ${lines} lines`).toBeLessThanOrEqual(30);
     }
   });
 

@@ -22,7 +22,7 @@ src/
     sections/            Hero, ProfileSummary, Stack, Experience, Projects,
                          Testimonials, Faq, Contact (+ ContactForm)
     case-study/          meta grid, process step, decision table,
-                         code sample, impact grid, prev/next nav, read tracker
+                         impact grid, other-studies nav, read tracker
   content/               profile · stack · experience · projects ·
                          testimonials · faq · case-studies
                          (edit these, nothing else)

@@ -53,11 +53,11 @@ export const projects: Project[] = [
     note: 'Code propriétaire, non public.',
   },
   {
-    name: 'portfolio-platform',
+    name: 'alexandregiraud.tech',
     period: '2026',
     context: 'Projet personnel',
     summary:
-      'Monorepo pnpm et Turborepo en production : Next.js 15 côté site, Express 5 côté API, PostgreSQL via Prisma, flux OAuth2 écrit à la main, et une centaine de tests automatisés.',
+      "Le site et l'API de mon portfolio de product design, dans un seul dépôt : Next.js côté site, Express côté API, PostgreSQL pour les données, et une centaine de tests. Je l'héberge et le mets en ligne moi-même.",
     stack: [
       'TypeScript',
       'Next.js 15',

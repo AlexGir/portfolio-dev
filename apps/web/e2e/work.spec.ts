@@ -20,9 +20,7 @@ test.describe('case studies', () => {
 
   test('case study navigation links to the other study', async ({ page }) => {
     await page.goto('/work/monorepo-en-production');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Un monorepo en production',
-    );
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Un site et son API');
 
     await page
       .getByRole('navigation', { name: 'Autres études de cas' })
@@ -57,13 +55,12 @@ test.describe('case studies', () => {
     await expect(page.getByText(/Le code n'est pas public/)).toBeVisible();
   });
 
-  test('a case study shows a real source excerpt with its filename', async ({ page }) => {
+  test('a case study shows the options it weighed', async ({ page }) => {
     await page.goto('/work/monorepo-en-production');
 
-    const sample = page.locator('figure.code-sample').first();
-    await expect(sample).toBeVisible();
-    await expect(sample.locator('pre')).toContainText('hashRefreshToken');
-    await expect(sample.getByText(/refresh-token\.ts/)).toBeVisible();
+    const table = page.getByRole('table').first();
+    await expect(table).toBeVisible();
+    await expect(table).toContainText('Tout dans Next.js');
   });
 
   test('an unknown project slug renders the 404 page', async ({ page }) => {

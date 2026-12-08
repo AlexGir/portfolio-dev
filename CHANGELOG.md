@@ -19,8 +19,6 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
   recommandations, FAQ.
 - Deux études de cas techniques, sur les projets dont le code est à moi : monorepo en
   production et lecteur de livres audio.
-- `CodeSample` : extraits de source réelle dans les études de cas, avec nom de fichier et
-  légende, sans colorateur syntaxique.
 - `RichText` : rend les segments entre accents graves en `<code>` dans le contenu, sans
   pipeline Markdown.
 - `infra/` : `compose.prod.yaml` (api + web, étiquettes Traefik), Dockerfiles multi-étapes
@@ -33,9 +31,16 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - OAuth2, JWT, refresh tokens, `/login`, `/dashboard` : aucun espace authentifié.
 - GraphQL (Yoga) : un seul endpoint métier.
 - Umami auto-hébergé : l'instance existante du premier site est réutilisée.
-- Planches de design et captures d'écran produit : remplacées par des extraits de code.
+- Planches de design et captures d'écran produit : sans objet sur ce site.
 
 ### Modifié
+
+- Études de cas réécrites plus court et en français plus simple : paragraphes resserrés,
+  moins de termes techniques empilés par phrase, quatre étapes par étude au lieu de cinq et
+  six. Les extraits de code et les encadrés à puces sont retirés, avec le composant
+  `CodeSample` : une étude de cas explique une décision, le dépôt donne le code.
+- Le projet personnel s'appelle `alexandregiraud.tech` et non plus `portfolio-platform` :
+  un nom de dépôt n'est pas un nom de projet.
 
 - **Accueil en une seule page, lu comme un CV.** L'ordre devient profil, compétences,
   expériences, projets, recommandations, FAQ, contact. Les compétences passent en deuxième
