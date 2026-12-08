@@ -35,6 +35,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 
+- Deuxième couche d'animation, toujours sans bibliothèque JavaScript : barre de progression
+  de lecture sur le filet du header (`animation-timeline: scroll()`), filets de section qui
+  se tracent à l'arrivée (`animation-timeline: view()`), dérive lente du champ d'accent du
+  hero, soulignement balayé sur les liens de navigation, flèche qui avance au survol, et
+  puces de compétences qui se lèvent.
+- Correction : sous `prefers-reduced-motion: reduce`, une animation en boucle gardait sa
+  répétition infinie avec une durée forcée à 0,01 ms, donc elle tournait aussi vite que le
+  navigateur peignait. `animation-iteration-count: 1` est ajouté à la règle globale.
+- CSS mort retiré : les règles d'alternance des visuels de projet, qui n'avaient plus de
+  balisage depuis la suppression des cartes.
+
 - Études de cas réécrites plus court et en français plus simple : paragraphes resserrés,
   moins de termes techniques empilés par phrase, quatre étapes par étude au lieu de cinq et
   six. Les extraits de code et les encadrés à puces sont retirés, avec le composant

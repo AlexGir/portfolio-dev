@@ -41,7 +41,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           <header className="grain relative overflow-hidden border-b-2 border-rule">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-48 -right-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
+              className="accent-field pointer-events-none absolute -top-48 -right-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
             />
             <Container className="py-14 sm:py-20">
               <Link href="/#work" className="eyebrow text-muted transition-colors hover:text-fg">

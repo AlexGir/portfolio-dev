@@ -18,7 +18,7 @@ export function Hero() {
       {/* A single oversized accent field, bled off the right edge. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-32 -z-10 h-[34rem] w-[34rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
+        className="accent-field pointer-events-none absolute -top-40 -right-32 -z-10 h-[34rem] w-[34rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
       />
 
       <Container>

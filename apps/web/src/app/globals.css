@@ -88,7 +88,7 @@
  * utility layer whatever its specificity, which is what lets them restyle
  * components from here instead of threading classes through the markup. The
  * trade is that they lean on class names that are in the HTML
- * (`.grain`, `li.group`), so a component rewritten with different utilities
+ * (`.grain`, `#stack`), so a component rewritten with different utilities
  * would silently drop out. They are kept few and grouped here for that reason.
  */
 
@@ -138,38 +138,6 @@
 @media (min-width: 1024px) {
   section.grain .display-xl {
     margin-left: -2.5rem;
-  }
-}
-
-/*
- * Project covers alternate side to side, which makes the list read as a
- * sequence of objects rather than rows. Below `sm` the card is a single stacked
- * column, so the override only applies once the two-column layout exists.
- *
- * The cover keeps its 17rem width up to `2xl`, deliberately. Widening it
- * earlier squeezes the summary beside it: measured at 1280px, a 21rem cover
- * drops that paragraph to ~46 characters per line, well under a comfortable
- * measure, and this is the block a visitor reads before deciding to open a case
- * study. The section is indented by 13.5rem from `lg`, so the room only exists
- * on a genuinely wide screen.
- */
-@media (min-width: 640px) {
-  li.group:nth-child(even) > a {
-    grid-template-columns: 1fr minmax(0, 17rem);
-  }
-
-  li.group:nth-child(even) > a > div:first-child {
-    order: 2;
-  }
-}
-
-@media (min-width: 1536px) {
-  li.group > a {
-    grid-template-columns: minmax(0, 22rem) 1fr;
-  }
-
-  li.group:nth-child(even) > a {
-    grid-template-columns: 1fr minmax(0, 22rem);
   }
 }
 
@@ -277,6 +245,13 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      /*
+       * Required alongside the duration. A looping animation (the availability
+       * dot, the hero's accent field) with a 0.01ms duration does not stop, it
+       * runs as fast as the browser will paint it — the opposite of what the
+       * preference asks for. Capping the count ends it after one pass.
+       */
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -449,4 +424,193 @@
       }
     }
   }
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Motion, second layer
+ * ---------------------------------------------------------------------------
+ * Everything below is CSS. No animation library: the one that was tried on the
+ * sibling project could leave content stuck at opacity 0 when a transition
+ * never fired (see CHANGELOG), and nothing here is worth that risk on a page a
+ * recruiter opens once.
+ *
+ * Every rule is progressive enhancement. A browser without scroll-driven
+ * animations skips the @supports block and gets the static layout, which is
+ * already complete. Each block also sits inside
+ * `prefers-reduced-motion: no-preference`, which is stricter than relying on
+ * the global reduce override above: a scroll-driven animation ignores its
+ * duration, so zeroing the duration would not stop it.
+ *
+ * These rules are unlayered, like the ones at the top of this file, so they
+ * outrank Tailwind's utility layer and can restyle `.rule-strong` from here.
+ */
+
+/* --- Reading progress ---------------------------------------------------- */
+
+/*
+ * A 2px accent bar on the header's own rule, filling as the document scrolls.
+ * Driven by `scroll(root)`, so there is no scroll listener, no state and
+ * nothing to hydrate; `scaleX` keeps it on the compositor.
+ *
+ * Hidden by default rather than shown at zero width: without the timeline it
+ * would be a permanent empty bar, and a progress indicator that never moves is
+ * worse than none.
+ */
+.progress-bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .progress-bar {
+      display: block;
+      position: absolute;
+      bottom: calc(var(--rule-width) * -1);
+      left: 0;
+      width: 100%;
+      height: var(--rule-width);
+      transform-origin: 0 50%;
+      background: var(--color-accent);
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* --- Section rules that draw themselves ---------------------------------- */
+
+/*
+ * The heavy rule is the layout's main structural device, so it is the one
+ * thing worth animating on the whole page: each section draws its own line as
+ * it arrives. The border is replaced by a pseudo-element because a border
+ * cannot be scaled on its own.
+ *
+ * The range ends early (cover 25%) on purpose. A 2px element has an `entry`
+ * range only two pixels long, so the animation would be over before it could
+ * be seen; `cover` measures against the viewport instead, and 25% of a
+ * viewport height of scrolling is about the time the rule takes to travel into
+ * reading position.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes draw-rule {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .rule-strong {
+      position: relative;
+      border-top-color: transparent;
+    }
+
+    .rule-strong::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--rule-width) * -1);
+      left: 0;
+      width: 100%;
+      height: var(--rule-width);
+      background: var(--color-rule);
+      transform-origin: 0 50%;
+      animation: draw-rule linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 25%;
+    }
+  }
+}
+
+/* --- The hero's accent field --------------------------------------------- */
+
+/*
+ * A very slow drift on the blurred colour field, slower than anything a reader
+ * consciously tracks: it keeps the page from looking like a screenshot without
+ * asking for attention. 26s and a 4% travel are deliberately below the
+ * threshold where it reads as an animation.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-3%, 4%, 0) scale(1.08);
+    }
+  }
+
+  .accent-field {
+    animation: drift 26s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+/* --- Links and chips ------------------------------------------------------ */
+
+/*
+ * The nav underline sweeps in from the left and out to the right, which reads
+ * as a direction rather than a blink. `focus-visible` gets the same treatment,
+ * so a keyboard user sees what a mouse user sees.
+ */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+/* An arrow that moves when the link it belongs to is hovered. */
+.arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .arrow {
+  transform: translateX(4px);
+}
+
+/*
+ * Skill chips lift under the cursor. Two pixels, which is enough to tell a
+ * reader the grid is a surface rather than a picture, and not enough to make
+ * a 40-chip section twitch.
+ */
+#stack li li,
+#stack .reveal li {
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+#stack li li:hover,
+#stack .reveal li:hover {
+  transform: translateY(-2px);
 }

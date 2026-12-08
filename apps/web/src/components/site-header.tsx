@@ -27,6 +27,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-rule bg-bg/85 backdrop-blur">
+      {/* Reading progress, drawn on the header's own rule. Pure CSS: see
+          `.progress-bar` in globals.css. Decorative, so it is hidden from
+          assistive technology rather than announced as a value. */}
+      <div aria-hidden="true" className="progress-bar" />
+
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" className="font-display text-lg tracking-tight whitespace-nowrap">
           alex<span className="text-accent-text dark:text-accent">.fullStack</span>
@@ -37,7 +42,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="eyebrow text-muted transition-colors hover:text-fg"
+              className="eyebrow link-underline text-muted transition-colors hover:text-fg"
             >
               {item.label}
             </Link>

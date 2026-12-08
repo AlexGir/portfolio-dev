@@ -50,9 +50,12 @@ export function Projects() {
                   {project.caseStudy ? (
                     <Link
                       href={`/work/${project.caseStudy}`}
-                      className="border-b-2 border-rule pb-0.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent-text dark:hover:text-accent"
+                      className="group border-b-2 border-rule pb-0.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent-text dark:hover:text-accent"
                     >
-                      Étude de cas →
+                      Étude de cas{' '}
+                      <span aria-hidden="true" className="arrow">
+                        →
+                      </span>
                     </Link>
                   ) : null}
 
