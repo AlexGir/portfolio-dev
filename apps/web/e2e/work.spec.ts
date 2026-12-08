@@ -9,10 +9,12 @@ test.describe('case studies', () => {
     await expect(links).toHaveCount(4);
   });
 
-  test('a homepage project card opens its full case study', async ({ page }) => {
+  test('a homepage project row opens its full case study', async ({ page }) => {
+    // The one-page layout labels these "Étude de cas"; the /work index keeps
+    // the longer "Lire l'étude de cas" of the cards, hence two labels.
     await page.goto('/');
     await page
-      .getByRole('link', { name: /Lire l'étude de cas/ })
+      .getByRole('link', { name: /^Étude de cas/ })
       .first()
       .click();
 

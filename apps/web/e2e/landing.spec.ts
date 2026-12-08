@@ -6,10 +6,10 @@ test.describe('portfolio landing', () => {
 
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     for (const name of [
+      'En deux paragraphes',
+      'Compétences',
+      'Expériences',
       'Projets',
-      'Stack',
-      'Parcours',
-      'À propos',
       'Recommandations',
       'Questions, réponses',
       'Contact',
@@ -18,9 +18,16 @@ test.describe('portfolio landing', () => {
     }
   });
 
-  test('primary CTA jumps to the projects section', async ({ page }) => {
+  test('primary CTA jumps to the contact section', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Voir mes études de cas' }).click();
+    await page.getByRole('link', { name: 'Me contacter' }).first().click();
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Contact' })).toBeInViewport();
+  });
+
+  test('the secondary CTA jumps to the projects section', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Voir les projets' }).click();
     await expect(page).toHaveURL(/#work$/);
     await expect(page.getByRole('heading', { level: 2, name: 'Projets' })).toBeInViewport();
   });
@@ -55,8 +62,10 @@ test.describe('portfolio landing', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'Questions, réponses' }),
     ).toBeVisible();
+    // Scoped to the section: the hero also says "Disponible dès à présent",
+    // and an unscoped match would pass without the FAQ rendering at all.
     await expect(
-      page.getByText('Disponible dès à présent', { exact: false }).first(),
+      page.locator('#faq').getByText('Disponible dès à présent', { exact: false }).first(),
     ).toBeAttached();
   });
 

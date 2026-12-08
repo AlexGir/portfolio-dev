@@ -6,14 +6,17 @@ import { Container } from './ui/container';
 import { ThemeToggle } from './theme-toggle';
 
 /**
- * Work comes first: a technical recruiter landing here should reach a case
- * study before anything else. The header CTA is GitHub rather than a CV, since
- * for this profile the readable artefact is the code.
+ * The nav mirrors the page order, because the page is a single document and a
+ * nav that reorders it makes the reader lose their place. Skills first: it is
+ * the section a technical recruiter checks before deciding to read on.
+ *
+ * The header CTA is GitHub rather than a CV, since for this profile the
+ * readable artefact is the code.
  */
 const NAV = [
-  { href: '/#work', label: 'Projets' },
-  { href: '/#stack', label: 'Stack' },
+  { href: '/#stack', label: 'Compétences' },
   { href: '/#parcours', label: 'Parcours' },
+  { href: '/#work', label: 'Projets' },
   { href: '/#contact', label: 'Contact' },
 ] as const;
 

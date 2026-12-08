@@ -19,11 +19,11 @@ src/
     theme-script.tsx     pre-paint dark-mode class (no FOUC)
     theme-toggle.tsx     client toggle, persisted in localStorage
     ui/                  Container, Section, RichText
-    sections/            Hero, WorkPreview, Stack, Journey, About,
+    sections/            Hero, ProfileSummary, Stack, Experience, Projects,
                          Testimonials, Faq, Contact (+ ContactForm)
     case-study/          cover art, meta grid, process step, decision table,
                          code sample, impact grid, prev/next nav, read tracker
-  content/               profile · stack · journey · testimonials · faq ·
+  content/               profile · stack · experience · testimonials · faq ·
                          case-studies (edit these, nothing else)
   lib/
     env.ts               NEXT_PUBLIC_* configuration

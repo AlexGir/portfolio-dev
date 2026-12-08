@@ -93,8 +93,8 @@
  */
 
 /*
- * The four inks rotate down the list. The ink is set once on each group item
- * and inherits, so the counter and that group's skill chips always agree.
+ * The four inks rotate down the skills grid. The ink is set once on each group
+ * item and inherits, so that area's bullet and its skill chips always agree.
  * `.reveal-group` is the outer list's own class and is what distinguishes it
  * from the nested skill lists, which must not rotate on their own index.
  */
@@ -111,20 +111,11 @@
   --ink: var(--color-ink-4);
 }
 
-/* The expertise index reads as a filled counter, not a small numeral. */
-#stack .numeral {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--color-ink-fg);
-  font-weight: 700;
-}
-
-/* Skill chips pick up their group's ink. */
+/*
+ * Skill chips pick up their area's ink. Only the chips inside an area block
+ * match: the "au quotidien" shortlist above the grid is a list of its own, not
+ * nested in an area, so it keeps its square accent border.
+ */
 #stack li li {
   border-radius: 999px;
   border-color: var(--ink);

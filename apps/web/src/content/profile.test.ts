@@ -20,6 +20,36 @@ describe('profile content', () => {
     expect(profile.resume.updated).not.toBe('');
   });
 
+  it('keeps the hero line to one sentence', () => {
+    // The hero sets this at display scale. Two sentences there read as a
+    // paragraph and get skipped, which is why `headline` exists next to the
+    // longer `tagline` used for the share card and the metadata.
+    expect(profile.headline.length).toBeGreaterThan(40);
+    expect(profile.headline.length).toBeLessThan(170);
+    expect(profile.headline.split('. ').length, 'more than one sentence').toBe(1);
+  });
+
+  it('gives the identity block four to five facts, each with a value', () => {
+    // Four is the grid; a fifth would wrap to a second row of one on wide
+    // screens, which reads as a mistake rather than a layout.
+    expect(profile.facts.length).toBeGreaterThanOrEqual(4);
+    expect(profile.facts.length).toBeLessThanOrEqual(5);
+    for (const fact of profile.facts) {
+      expect(fact.label).not.toBe('');
+      expect(fact.value.length).toBeGreaterThan(5);
+    }
+    const labels = profile.facts.map((fact) => fact.label);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+
+  it('keeps the short bio short, and drawn from the long one', () => {
+    expect(profile.bioShort).toHaveLength(2);
+    expect(profile.bioShort.length).toBeLessThan(profile.bio.length);
+    for (const paragraph of profile.bioShort) {
+      expect(paragraph.length).toBeGreaterThan(100);
+    }
+  });
+
   it('points every social link at an actual profile, not a bare homepage', () => {
     expect(profile.socials.length).toBeGreaterThan(0);
 

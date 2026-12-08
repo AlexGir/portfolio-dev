@@ -10,13 +10,12 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
   [`portfolio-platform`](https://github.com/AlexGir/portfolio-platform) : pnpm workspaces,
   Turborepo, `packages/shared` (Zod), `packages/tsconfig`, ESLint, Prettier, CI GitHub
   Actions.
-- `apps/web` : Next.js 15 (App Router), React 19, Tailwind 4. Accueil en huit sections
-  (hero, projets, stack, parcours, à propos, recommandations, FAQ, contact), index `/work`
-  et pages `/work/[slug]`.
+- `apps/web` : Next.js 15 (App Router), React 19, Tailwind 4. Accueil en une page, index
+  `/work` et pages `/work/[slug]`.
 - `apps/api` : Express 5 avec `GET /health` et `POST /contact` (validation Zod, pot de miel,
   5 requêtes par heure et par IP, envoi via l'API REST de Resend).
 - Contenu réel orienté développement, repris du portfolio Webflow et réécrit côté
-  ingénierie : profil, stack en sept domaines, parcours en six étapes, trois
+  ingénierie : profil, stack en sept domaines, expériences et formation, trois
   recommandations, FAQ.
 - Quatre études de cas techniques : refonte de la plateforme SKALES, bibliothèque de
   composants SKALES, monorepo en production, lecteur de livres audio.
@@ -37,6 +36,26 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Planches de design et captures d'écran produit : remplacées par des extraits de code.
 
 ### Modifié
+
+- **Accueil en une seule page, lu comme un CV.** L'ordre devient profil, compétences,
+  expériences, projets, recommandations, FAQ, contact. Les compétences passent en deuxième
+  position, avant tout historique : c'est le filtre qu'applique un lecteur technique avant
+  de décider de lire la suite.
+- Section compétences en deux niveaux : une liste courte « au quotidien » (dix
+  technologies, chacune adossée à un domaine détaillé, vérifié par un test), puis les sept
+  domaines en grille dense, sans compteurs ni prose au-delà d'une ligne.
+- Le parcours narratif devient une section d'expériences au format CV : période, poste,
+  employeur, ce qui a été construit en points courts, et la stack réellement utilisée. La
+  formation est listée dans la même section. Nouveau fichier de contenu `experience.ts`,
+  qui remplace `journey.ts`.
+- Les projets passent de cartes illustrées à des lignes : titre, résumé, deux chiffres
+  clés, stack, lien. Les visuels générés disparaissent de l'accueil. Les études de cas
+  complètes restent publiées sur `/work/[slug]` et chaque ligne y renvoie.
+- Le hero se resserre : une phrase (`profile.headline`) au lieu de trois, un bloc
+  d'identité en quatre faits (`profile.facts`) sous forme de liste de définitions, et
+  « Me contacter » comme action principale.
+- La section « À propos » devient « En deux paragraphes » et s'appuie sur
+  `profile.bioShort`. La biographie longue reste dans `profile.bio`.
 
 - Identité visuelle distincte de celle du site de product design : vert signal en trois
   rôles accessibles (`#088057` / `#066b48` / `#07754f`, et `#10b981` en sombre) au lieu du
