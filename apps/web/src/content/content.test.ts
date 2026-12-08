@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { coreSkills, stackAreas } from './stack';
 import { education, positions } from './experience';
+import { projects } from './projects';
+import { caseStudies } from './case-studies';
 import { testimonials } from './testimonials';
 import { faq } from './faq';
 
@@ -72,6 +74,51 @@ describe('experience content', () => {
       expect(entry.title).not.toBe('');
       expect(entry.org).not.toBe('');
       expect(entry.detail.length).toBeGreaterThan(40);
+    }
+  });
+});
+
+describe('projects content', () => {
+  it('describes every project without turning it into a case study', () => {
+    expect(projects.length).toBeGreaterThan(0);
+    for (const project of projects) {
+      expect(project.name).not.toBe('');
+      expect(project.period).not.toBe('');
+      expect(project.context).not.toBe('');
+      expect(project.stack.length, `${project.name} has no stack`).toBeGreaterThan(1);
+      expect(project.summary.length).toBeGreaterThan(60);
+      // Two sentences at most. A third one is the case study leaking back in.
+      expect(project.summary.split('. ').length, `${project.name} runs long`).toBeLessThan(4);
+    }
+  });
+
+  it('either links the project or says in one line why it cannot', () => {
+    for (const project of projects) {
+      const hasLinks = (project.links ?? []).length > 0;
+      expect(hasLinks || Boolean(project.note), `${project.name}: silent about its code`).toBe(
+        true,
+      );
+      for (const link of project.links ?? []) {
+        expect(link.href).toMatch(/^https:\/\//);
+        expect(link.label).not.toBe('');
+      }
+    }
+  });
+
+  it('points every case study reference at a published study', () => {
+    const slugs = caseStudies.map((study) => study.slug);
+    for (const project of projects) {
+      if (!project.caseStudy) continue;
+      expect(slugs, `${project.name} points at a missing study`).toContain(project.caseStudy);
+    }
+  });
+
+  it('publishes no case study that no project points at', () => {
+    const referenced = projects.flatMap((project) =>
+      project.caseStudy ? [project.caseStudy] : [],
+    );
+    for (const study of caseStudies) {
+      expect(referenced, `${study.slug} is unreachable from the page`).toContain(study.slug);
     }
   });
 });

@@ -31,9 +31,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
-  const index = caseStudies.findIndex((c) => c.slug === study.slug);
-  const previous = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length]!;
-  const next = caseStudies[(index + 1) % caseStudies.length]!;
+  const others = caseStudies.filter((candidate) => candidate.slug !== study.slug);
 
   return (
     <>
@@ -46,8 +44,8 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               className="pointer-events-none absolute -top-48 -right-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
             />
             <Container className="py-14 sm:py-20">
-              <Link href="/work" className="eyebrow text-muted transition-colors hover:text-fg">
-                ← Tous les projets
+              <Link href="/#work" className="eyebrow text-muted transition-colors hover:text-fg">
+                ← Retour aux projets
               </Link>
 
               <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -188,7 +186,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             <ReadTracker slug={study.slug} />
 
             <div className="mt-16">
-              <CaseStudyNav previous={previous} next={next} />
+              <CaseStudyNav others={others} />
             </div>
           </Container>
         </article>

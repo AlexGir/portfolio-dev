@@ -1,25 +1,17 @@
 /**
- * Case study content — the single source of truth for both the homepage
- * "selected work" preview and the full `/work/[slug]` pages.
+ * The two technical case studies, published at `/work/[slug]`.
  *
- * Real work, told from the engineering side. Two professional projects at
- * SKALES (named because the company and the Simptopy platform are public) and
- * two personal projects whose code can be read.
+ * Only projects whose code is mine: the monorepo running this site's sibling,
+ * and the audio book reader. The SKALES work is listed on the home page as
+ * projects, without a case study, because telling it properly would mean
+ * telling product outcomes that belong on the design portfolio rather than
+ * here.
  *
  * Nothing here is illustrative: every figure comes from a measurement, a
  * decision record or the repository itself. If a number cannot be sourced it
  * does not go in — a portfolio that invents metrics fails the first interview
  * question about them.
  */
-
-export type CoverVariant = 'aurora' | 'grid' | 'orbit' | 'signal';
-
-export interface CoverTone {
-  variant: CoverVariant;
-  /** Two hex colours the generated cover art is built from. */
-  primary: string;
-  secondary: string;
-}
 
 export interface CaseStudyMeta {
   client: string;
@@ -89,7 +81,6 @@ export interface CaseStudy {
   tags: string[];
   year: string;
   readingTime: string;
-  cover: CoverTone;
   meta: CaseStudyMeta;
   /** The technologies the project actually runs on, shown up front. */
   stack: string[];
@@ -114,282 +105,6 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'skales-refonte-plateforme',
-    title: 'Refondre une plateforme SaaS sans arrêter de la livrer',
-    summary:
-      "Refonte d'une plateforme SaaS B2B React/Node pendant que ses clients l'utilisaient : parcours critique ramené de 15 à 7 étapes et 17 à 20 % de projets supplémentaires menés jusqu'au bout, mesurés avec l'instrumentation que j'ai posée moi-même.",
-    sector: 'SaaS B2B · recherche, santé, innovation',
-    tags: ['React', 'Node.js', 'Refonte', 'Instrumentation', 'A/B testing'],
-    year: '2020 · 2025',
-    readingTime: '7 min',
-    cover: { variant: 'aurora', primary: '#088057', secondary: '#38bdf8' },
-    meta: {
-      client: 'SKALES, plateforme de gestion de projets et d’applications',
-      role: "Développeur web puis responsable du design produit, de l'audit en stage au pilotage en CDI",
-      timeline: 'Septembre 2020 à mai 2025',
-      whatChanged:
-        'Une interface réservée à des experts devenue utilisable, et donc vendable, à des clients sans bagage technique',
-    },
-    stack: ['React', 'Node.js', 'Moleculer', 'Material UI', 'Mocha', 'Google Analytics', 'Git'],
-    linksNote:
-      "Le code appartient à SKALES et n'est pas public. La plateforme est un produit commercialisé : je peux la détailler en entretien, captures comprises, mais rien de propriétaire ne figure sur ce site.",
-    overview: {
-      problem: [
-        "SKALES édite une plateforme SaaS qui centralise la gestion des utilisateurs, des organisations, des licences et l'accès aux applications de ses clients. Elle avait été construite par des ingénieurs pour des scientifiques, sans jamais être confrontée à ses utilisateurs : parcours lents, étapes superflues, bugs récurrents, et aucune cohérence visuelle faute de socle commun.",
-        'Deux pressions arrivaient en même temps. La clientèle changeait : de plus en plus de clients hors du monde scientifique, dont des équipes médicales sans aucune formation technique. Et le périmètre fonctionnel explosait : gestion fine des droits, thèmes par client, paiement et messagerie à intégrer.',
-        "La contrainte de départ n'était pas technique mais de méthode : la plateforme était en service, facturée, et il n'y avait aucune fenêtre pour un arrêt. Tout devait se faire par incréments livrables, dans le rythme Scrum existant.",
-      ],
-      solution: [
-        "Une refonte conduite comme une suite de chantiers mesurables plutôt qu'un empilement de correctifs : instrumenter, trancher sur les chiffres, livrer, comparer. Le parcours le plus critique a été reconstruit, l'affichage adapté au rôle de chaque utilisateur, le modèle de droits rendu lisible, et chaque organisation a pu adopter son vocabulaire et son identité visuelle.",
-        "Mon profil a surtout servi sur les frontières : je pouvais intégrer moi-même ce qui manquait pour mesurer, spécifier un changement en sachant ce qu'il coûterait côté serveur, et défendre un chantier de design avec un chiffrage de coût plutôt qu'un argument de confort.",
-      ],
-    },
-    approachIntro:
-      "Mesurer d'abord, parce qu'un ressenti ne priorise pas un backlog et qu'une refonte sans référence ne se démontre jamais.",
-    methods: [
-      'Instrumentation (clics, abandons, temps par écran)',
-      'Google Analytics, funnels, heatmaps',
-      'Entretiens clients et utilisateurs',
-      'Analyse experte (Gestalt, biais cognitifs)',
-      "Tests d'utilisabilité",
-      'A/B testing',
-      'Scrum',
-    ],
-    steps: [
-      {
-        index: '01',
-        title: "Poser l'instrumentation avant de discuter des écrans",
-        body: [
-          "Les retours existaient déjà, en volume : les clients centralisaient les plaintes de leurs équipes. Mais « je suis perdu » ne dit pas où, et surtout ne permet pas de classer. J'ai commencé par rendre le produit mesurable.",
-          "Les trackers dont j'avais besoin (clics, abandons, temps passé par écran) n'existaient pas et n'étaient pas priorisés dans le backlog. Je les ai intégrés moi-même. C'est le premier endroit où le double profil a payé : je n'ai pas eu à attendre un arbitrage pour obtenir mes propres données.",
-          "Le croisement décisif a été le temps passé par écran rapporté au rôle de l'utilisateur sur le projet. Il a montré qu'une grande partie de chaque écran ne concernait qu'un profil, et que les décrochages mesurés tombaient exactement là où les clients se plaignaient.",
-        ],
-        detail: {
-          heading: 'Ce que le croisement a montré',
-          bullets: [
-            'Le ressenti de surcharge correspondait à une surcharge réelle, mesurable écran par écran',
-            'Une large part de chaque écran ne concernait que certains rôles du projet',
-            'Les plaintes des clients et les abandons mesurés pointaient les mêmes moments du parcours',
-            "L'instrumentation posée à ce moment est restée la référence avant/après de toute la refonte",
-          ],
-        },
-      },
-      {
-        index: '02',
-        title: 'Ramener le parcours critique de 15 à 7 étapes',
-        body: [
-          "Le parcours le plus critique allait de la création d'un projet jusqu'à une application intégrée et utilisable. Son point noir était l'attribution des licences : un enchaînement incompris, et aucun moyen de désactiver proprement une licence une fois posée. Les funnels montraient précisément à quelle étape les utilisateurs s'arrêtaient.",
-          "Je l'ai repris de bout en bout : regrouper les étapes qui relevaient d'une même décision, supprimer celles que la plateforme pouvait déduire seule, et rendre chaque action réversible. La réversibilité était la partie coûteuse, parce qu'elle touchait le modèle de données et non l'écran : désactiver une licence proprement supposait de décider ce qu'il advenait de ce qui en dépendait.",
-          "Chaque version est passée par un prototype puis un A/B test avant déploiement, et la comparaison avant/après s'est appuyée sur l'instrumentation de l'étape 01.",
-        ],
-        detail: {
-          heading: 'De 15 à 7 étapes',
-          bullets: [
-            'Regroupement des étapes qui relevaient d’une même décision',
-            'Suppression de tout ce que la plateforme pouvait déduire seule',
-            'Chaque action rendue réversible, désactivation d’une licence comprise',
-            'Validation par A/B test avant déploiement, puis comparaison avant/après',
-          ],
-        },
-      },
-      {
-        index: '03',
-        title: "Adapter l'affichage au rôle plutôt qu'ajouter des filtres",
-        body: [
-          "Pour la surcharge d'information, trois chemins étaient ouverts : garder l'interface complète en ajoutant des filtres, laisser chaque utilisateur personnaliser son affichage, ou adapter l'affichage au rôle. Les deux premiers étaient beaucoup moins chers à construire, ce qui est précisément pourquoi il fallait les regarder sérieusement.",
-          "Nous avons retenu un double niveau : par défaut l'affichage suit le rôle de l'utilisateur sur le projet, et un administrateur peut accorder une visibilité supplémentaire à une personne précise. Le coût de ce choix est un modèle de droits plus riche à porter côté serveur, assumé parce que la soupape administrateur évitait la dérive classique de ce genre de système, où chaque cas particulier devient un nouveau rôle.",
-        ],
-        table: {
-          headers: ['Option', 'Ce qu’elle réglait', 'Pourquoi elle ne suffisait pas'],
-          rows: [
-            [
-              'Interface complète + filtres',
-              'Aucun développement structurant, entièrement réversible',
-              "Déplace le problème : il faut déjà savoir quoi filtrer pour s'y retrouver",
-            ],
-            [
-              'Personnalisation libre par utilisateur',
-              'Chacun obtient exactement son écran',
-              'Demande un effort de configuration que nos utilisateurs ne feraient pas',
-            ],
-            [
-              "Affichage adapté au rôle, ajustable par l'admin",
-              'Le bon écran par défaut sans effort, avec une soupape pour les cas particuliers',
-              'Sans objet, option retenue malgré un modèle de droits plus lourd',
-            ],
-          ],
-          chosenRow: 2,
-        },
-      },
-      {
-        index: '04',
-        title: 'Rendre un modèle de droits compréhensible sans le simplifier',
-        body: [
-          "La gestion des droits ralentissait la mise en place d'un projet entier. Plutôt que de réduire le modèle, qui correspondait à de vrais besoins, j'ai travaillé sur ce qu'on en expose : des profils prêts à l'emploi (utilisateur, manager, administrateur) couvrant la majorité des cas, et une interface dédiée pour ajuster un profil ou les droits d'une personne précise.",
-          "Un manager peut régler une sous-sélection de droits pour les membres de son projet, sur ce projet uniquement, sans toucher au reste de l'organisation. Côté interface, les droits sont regroupés en familles repliables pour en cocher un ensemble d'un coup, et surtout chaque droit est formulé en langage métier avec ses conséquences explicites avant validation. C'est le genre de détail qui ne coûte presque rien au développement et qui vide une file de tickets.",
-        ],
-      },
-      {
-        index: '05',
-        title: 'Labels et thèmes par organisation : une décision de schéma',
-        body: [
-          "En revue des tickets clients, un collègue et moi avons repéré une série récurrente : le vocabulaire de la plateforme ne correspondait pas à celui du métier de chaque client. Un lexique neutre unique n'aurait satisfait personne, et renommer au cas par cas n'aurait pas tenu.",
-          "Nous avons comparé le temps passé à traiter ces tickets avec le coût d'une fonctionnalité de libellés personnalisables. Le calendrier a emporté la décision : la refonte et la personnalisation des thèmes touchaient déjà la base de données, donc le surcoût se limitait à l'incrément, alors que la même fonctionnalité six mois plus tard aurait demandé une seconde migration. Chaque organisation a pu adapter ses libellés, importer ses propres langues et appliquer son identité visuelle.",
-          'Les thèmes ont servi un second usage non prévu au départ : proposer des variantes adaptées au daltonisme et à d’autres troubles visuels, sans ligne de code supplémentaire.',
-        ],
-        detail: {
-          heading: 'Argumenter un chantier en coût, pas en confort',
-          bullets: [
-            "Le design n'était pas le poste prioritaire d'une startup : chaque chantier devait se justifier",
-            "J'ai appris à chiffrer le temps de support perdu et les ventes freinées",
-            'Et à présenter le moment comme un argument : le coût marginal dans une migration déjà prévue',
-            'Cet argumentaire a débloqué plusieurs décisions, dont celle-ci',
-          ],
-        },
-      },
-    ],
-    reflection: {
-      label: "Ce que j'en retiens",
-      text: "Une méthode doit survivre à celui qui la porte. J'avais installé des revues produit et des réflexes UX dans l'équipe, mais ils reposaient beaucoup sur ma présence. Depuis, je documente systématiquement les recherches, les décisions et les rituels, et c'est devenu une habitude de code autant que de produit : un fichier de décisions dans le dépôt, des commentaires qui expliquent le pourquoi et pas le quoi.",
-    },
-    impact: [
-      { label: 'Étapes du parcours critique', value: '15 → 7' },
-      { label: "Taux d'abandon", value: '≈ −25 % (relatif)' },
-      { label: 'Projets menés jusqu’à une app utilisable', value: '+17 à 20 %' },
-      { label: 'Méthode de validation', value: 'A/B test + avant/après' },
-    ],
-    closing:
-      "La plateforme est devenue utilisable, et donc vendable, à des clients sans bagage scientifique. Les sollicitations du support ont baissé, et l'équipe produisait de nouveaux écrans plus vite, avec beaucoup moins d'allers-retours entre conception et développement. Rien de tout cela n'a demandé d'interruption de service.",
-  },
-  {
-    slug: 'skales-bibliotheque-composants',
-    title: 'Une bibliothèque de 200 composants, thémable à l’exécution',
-    summary:
-      "Design system et bibliothèque React de tout l'écosystème SKALES : environ 200 composants construits à trois développeurs, capables d'afficher l'identité visuelle de chaque client sans qu'une seule ligne de composant change.",
-    sector: 'Design system · bibliothèque React',
-    tags: ['React', 'Material UI', 'Design tokens', 'Storybook', 'Accessibilité'],
-    year: '2020 · 2025',
-    readingTime: '6 min',
-    cover: { variant: 'grid', primary: '#38bdf8', secondary: '#34d399' },
-    meta: {
-      client: 'SKALES : plateforme, add-ons, apps clientes, outils low-code',
-      role: 'Initiateur et responsable du design system, co-développeur de la bibliothèque React',
-      timeline: 'Design system fin 2020, bibliothèque dès 2021',
-      whatChanged:
-        'Des composants réécrits par chaque application devenus un socle unique, thémable par client',
-    },
-    stack: ['React', 'Material UI', 'Storybook', 'Figma', 'Design tokens'],
-    linksNote:
-      "La bibliothèque appartient à SKALES et n'est pas publique. Les décisions et les chiffres cités ici viennent de mes propres notes de conception, que je peux présenter en entretien.",
-    overview: {
-      problem: [
-        "Chaque application de l'écosystème recodait ses boutons, ses formulaires et ses tableaux, avec leurs petites différences et leurs bugs propres. Le même bouton existait en plusieurs versions, et chaque correction devait être répliquée dans chaque application, quand elle l'était.",
-        "Le symptôme le plus parlant portait sur les états. Des boutons censés être désactivés ne l'affichaient pas : ni grisés ni masqués, ils invitaient à cliquer sur une action impossible. Sans gravité pour la sécurité, mais une source constante de confusion et de tickets.",
-        "En parallèle, le produit devait afficher l'identité visuelle de chaque client. Avec les composants d'alors, cela voulait dire une variante de code par client, c'est-à-dire une impasse.",
-      ],
-      solution: [
-        "Un système où tout part de décisions élémentaires nommées, les design tokens. Les composants ne contiennent aucune valeur en dur, donc changer de thème revient à changer les tokens et jamais les composants. C'est exactement ce qui a rendu possible le theming par client, et des variantes adaptées aux troubles visuels sans code supplémentaire.",
-        "Et un système traité comme un produit, avec deux publics. Pour ceux qui construisent, la promesse était la vitesse et la fiabilité. Pour ceux qui en bénéficient, la cohérence et l'appropriation. Ce sont deux critères d'acceptation différents, donc deux façons de mesurer si le système marche.",
-      ],
-    },
-    approachIntro:
-      'Choisir la fondation en coût de production réel, puis traiter le système comme un produit versionné.',
-    methods: [
-      'Audit des composants existants',
-      'Benchmark de fondations techniques',
-      'Design tokens',
-      'Développement React',
-      'Figma + Storybook',
-      'Contrastes WCAG',
-    ],
-    steps: [
-      {
-        index: '01',
-        title: 'Choisir la fondation en raisonnant en heures de développement',
-        body: [
-          "Nous étions trois développeurs pour environ 200 composants. À ce rapport, le critère de choix n'est pas la liberté visuelle mais le coût d'implémentation de chaque état, chaque interaction clavier et chaque comportement d'accessibilité qu'il faudrait écrire soi-même.",
-          "Material UI a été retenu après comparaison. L'argument décisif était la thématisation à l'exécution, exactement ce qu'il fallait pour afficher l'identité de chaque client depuis une configuration plutôt qu'un build par client. Son principal défaut, un style très reconnaissable, se corrigeait par nos propres tokens. Chakra UI a aussi été testé puis écarté : son écosystème était encore restreint à l'époque.",
-        ],
-        table: {
-          headers: ['Option', 'Atout', 'Limite pour notre cas'],
-          rows: [
-            [
-              'HTML/CSS natif',
-              'Liberté visuelle totale, zéro dépendance',
-              'Tout à reconstruire : états, accessibilité, navigation clavier. Coût intenable à trois',
-            ],
-            [
-              'Bootstrap',
-              'Connu de tous, rapide à démarrer',
-              'Rendu daté et reconnaissable, thématisation profonde laborieuse',
-            ],
-            [
-              'Material UI',
-              'Thématisation dynamique, accessibilité intégrée, composants riches (tableaux, sélecteurs de date)',
-              'Look Material à neutraliser, surcharges de style parfois verbeuses',
-            ],
-          ],
-          chosenRow: 2,
-        },
-      },
-      {
-        index: '02',
-        title: 'Des tokens avant les composants',
-        body: [
-          'Tout part de décisions élémentaires nommées : couleurs, typographie, espacements, rayons, états. Les composants ne lisent que des tokens, ce qui déplace la question du theming hors du code des composants une fois pour toutes.',
-          "La palette d'origine posait un vrai problème d'accessibilité : le vert de la marque n'a qu'un contraste de 1,89:1 avec du texte blanc, loin des 4,5:1 requis. Plutôt que de le retirer, je lui ai donné un rôle où il fonctionne, accent sur fond sombre à 7,98:1, et confié les actions principales au bleu pétrole à 8,08:1. L'identité est préservée et les contrastes sont conformes. C'est la même méthode des rôles de couleur que j'applique sur mes propres projets, celui-ci compris.",
-          "Côté typographie, les clients choisissaient leur police parmi les Google Fonts : le système fixait donc l'échelle et les graisses, pas la famille. Inter par défaut pour l'interface, pour sa lisibilité en petite taille et ses chiffres tabulaires dans les tableaux, et Manrope pour les titres.",
-        ],
-        detail: {
-          heading: 'Répartition des rôles de couleur',
-          bullets: [
-            'Action principale : Bleu 700, texte blanc (8,08:1)',
-            'Accent et mise en avant : Vert 400, texte Neutre 900 (7,98:1)',
-            'Texte principal : Neutre 900 sur Neutre 100 (13,30:1)',
-            'Erreur : 5,62:1 · Avertissement : 4,67:1, tous vérifiés selon les WCAG',
-          ],
-        },
-      },
-      {
-        index: '03',
-        title: 'Les états définis une fois, pas par application',
-        body: [
-          "Chaque composant interactif spécifie la même liste d'états : par défaut, survol, focus, actif, désactivé, chargement, erreur. Le bug des boutons désactivés ne pouvait plus réapparaître, puisque l'état n'était plus redéfini application par application.",
-          "Le même raisonnement couvre la validation des saisies : quand annoncer une erreur, comment la formuler, et ce que l'utilisateur doit pouvoir faire ensuite. Ces règles vivent dans le système et dans sa documentation, pas dans la mémoire de chaque développeur.",
-        ],
-      },
-      {
-        index: '04',
-        title: 'Faire vivre le système, et le développer moi-même',
-        body: [
-          "Un design system ne vaut que s'il reste la source de vérité. J'ai conçu la documentation pour qu'un composant Figma et son équivalent codé soient strictement identiques : Storybook côté code, et pour chaque composant une fiche avec cotes, typographies, couleurs et variantes d'états. Tout nouveau besoin client suivait le même chemin, sans raccourci.",
-          "Participer au développement React aux côtés de deux développeurs a été déterminant, et c'est le point que je retiens pour un poste de développeur plus que pour un poste de design : la fidélité entre maquette et produit ne dépendait d'aucune traduction, et je concevais en connaissant le coût de chaque choix. Quelques développeurs ont trouvé le processus plus long au début ; la stabilité obtenue les a convaincus.",
-        ],
-        detail: {
-          heading: 'La gouvernance en quatre temps',
-          bullets: [
-            'Nouveau besoin client identifié',
-            'Prototype et validation',
-            'Intégration simultanée dans Figma et Storybook',
-            'Mise en production sur les applications',
-          ],
-        },
-      },
-    ],
-    reflection: {
-      label: "Ce que j'en retiens",
-      text: "Poser une référence avant de changer. Les gains étaient évidents pour l'équipe et difficiles à chiffrer, parce que le coût des tickets d'interface n'avait jamais été suivi avant le projet. Aujourd'hui, je mets en place dès le lancement quelques indicateurs simples, tickets d'interface, temps de livraison d'un écran, taux de réutilisation, pour pouvoir démontrer la valeur d'un socle et pas seulement la constater.",
-    },
-    impact: [
-      { label: 'Composants du système', value: '≈ 200' },
-      { label: 'Produits SKALES couverts', value: 'La totalité' },
-      { label: 'Vitesse sur les applications complexes', value: '×2 à ×2,5' },
-      { label: 'Temps récupéré par développeur', value: '≈ ½ journée / semaine' },
-    ],
-    closing:
-      "Au lancement, le gain sur la production d'un écran n'était que de 5 % environ, insuffisant pour rentabiliser l'effort de construction, et il fallait le dire. Une fois le système et la bibliothèque arrivés à maturité, nous produisions des applications complexes 2 à 2,5 fois plus vite que nos concurrents, un constat partagé par plusieurs clients.",
-  },
-  {
     slug: 'monorepo-en-production',
     title: 'Un monorepo en production, du schéma Prisma au reverse proxy',
     summary:
@@ -398,7 +113,6 @@ export const caseStudies: CaseStudy[] = [
     tags: ['Next.js', 'Express', 'PostgreSQL', 'Docker', 'CI/CD', 'OAuth2'],
     year: '2026',
     readingTime: '8 min',
-    cover: { variant: 'orbit', primary: '#34d399', secondary: '#fbbf24' },
     meta: {
       client: 'Projet personnel, en service',
       role: 'Seul sur tout : architecture, code, tests, infrastructure, exploitation',
@@ -619,7 +333,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     tags: ['Python', 'Synthèse vocale', 'Performance', 'PWA', 'Contrainte mémoire'],
     year: '2026',
     readingTime: '6 min',
-    cover: { variant: 'signal', primary: '#fbbf24', secondary: '#f0abfc' },
     meta: {
       client: 'Projet personnel, usage strictement mono-utilisateur',
       role: 'Seul sur tout : chaîne de traitement, worker, API, interface',

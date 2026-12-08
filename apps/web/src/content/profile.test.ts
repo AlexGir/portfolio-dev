@@ -42,10 +42,11 @@ describe('profile content', () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
 
-  it('keeps the short bio short, and drawn from the long one', () => {
-    expect(profile.bioShort).toHaveLength(2);
-    expect(profile.bioShort.length).toBeLessThan(profile.bio.length);
-    for (const paragraph of profile.bioShort) {
+  it('keeps the bio to two paragraphs', () => {
+    // One page, one bio. Four paragraphs is the length that gets skipped, and
+    // a second copy of a biography somewhere else only drifts.
+    expect(profile.bio).toHaveLength(2);
+    for (const paragraph of profile.bio) {
       expect(paragraph.length).toBeGreaterThan(100);
     }
   });

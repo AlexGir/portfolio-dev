@@ -8,8 +8,9 @@
  * is the differentiator. Same person, two audiences.
  *
  * The site reads as a CV rather than a portfolio: one page, scannable, with
- * the case studies kept as depth for whoever wants it. So this file carries
- * both a long bio (for the full pages) and the short forms the one-pager uses.
+ * two technical case studies kept as depth for whoever wants it. Every text
+ * here is written to be read in one pass, which is why there is one bio and
+ * not two.
  */
 
 export interface SocialLink {
@@ -47,9 +48,11 @@ export interface Profile {
   tagline: string;
   /** The hero identity block. Label and value, in scanning order. */
   facts: ProfileFact[];
-  /** Two paragraphs for the one-page profile block. */
-  bioShort: string[];
-  /** Full bio, one paragraph per entry. Used where there is room to read. */
+  /**
+   * The profile block, two paragraphs. One page means one bio: a longer
+   * version would have nowhere to be read, and two copies of a biography
+   * drift apart.
+   */
   bio: string[];
   email: string;
   socials: SocialLink[];
@@ -75,7 +78,7 @@ export const profile: Profile = {
   role: 'Développeur Full Stack · TypeScript',
   location: 'Île-de-France · télétravail',
   headline:
-    'Je conçois et développe des applications web de bout en bout, de la base de données au serveur qui sert la page.',
+    "Je conçois et développe des applications web de bout en bout, de la base de données à l'interface.",
   tagline:
     "Je conçois et développe des applications web de bout en bout, de la base de données à l'interface. Mon double parcours développement et UX me permet de faire le lien entre les contraintes techniques, le produit et ses utilisateurs.",
   facts: [
@@ -84,15 +87,9 @@ export const profile: Profile = {
     { label: 'Localisation', value: 'Île-de-France, télétravail' },
     { label: 'Recherche', value: 'CDI, CDD négociable, freelance' },
   ],
-  bioShort: [
-    "Je développe des applications web depuis 2020, en JavaScript et TypeScript, autour de React côté interface et de Node côté serveur. L'essentiel vient de SKALES, un éditeur de SaaS B2B dont les clients sont des laboratoires de recherche et des structures de santé : j'y suis entré en stage pour un audit d'interface et j'y suis resté près de cinq ans, sur la plateforme, sur la bibliothèque de composants et sur les applications livrées aux clients.",
-    "Mon master d'informatique à Paris-Saclay était spécialisé en interaction homme-machine, moitié génie logiciel et moitié conception d'interfaces. Je livre aussi ce qui vient après le code : images Docker, CI GitHub Actions, VPS Linux. Ce site et son API tournent dans des conteneurs sur un serveur que j'administre, et un push sur la branche principale les déploie sans intervention.",
-  ],
   bio: [
-    "Je développe des applications web depuis 2020, en JavaScript et TypeScript, autour de React côté interface et de Node côté serveur. L'essentiel de cette expérience vient de SKALES, un éditeur de SaaS B2B dont les clients sont des laboratoires de recherche, des structures de santé et des entreprises qui font de l'innovation. J'y suis entré en stage pour un audit d'interface et j'y suis resté près de cinq ans, sur la plateforme, sur la bibliothèque de composants et sur les applications livrées aux clients.",
-    "Ma formation est un master d'informatique à Paris-Saclay, spécialisé en interaction homme-machine : moitié génie logiciel, moitié conception et évaluation d'interfaces. C'est ce qui explique la façon dont je travaille aujourd'hui. Je sais ce qu'une fonctionnalité coûte à construire, et ce qu'une reprise coûte quand on change d'avis trois sprints plus tard, donc je pose la question au moment où elle sert encore à quelque chose.",
-    "Côté technique, je travaille en TypeScript strict de la base de données à l'interface, avec Next.js et Express, PostgreSQL via Prisma, et des tests que j'écris en même temps que le code (Vitest pour les unités et l'intégration, Playwright pour les parcours). Je m'occupe aussi de ce qui vient après : images Docker, Compose, CI GitHub Actions et VPS Linux. Ce site et son API tournent dans des conteneurs sur un serveur que j'administre, et un push sur la branche principale les déploie sans intervention.",
-    "Depuis juin 2025 je suis en freelance, et je consacre une partie de mon temps à mes propres projets, qui sont aussi mon terrain d'essai : un monorepo complet mis en production, un lecteur de livres audio en Python qui doit tenir sur deux cœurs sans GPU, et l'usage des agents IA dans le travail de développement, sur de vraies tâches plutôt que sur des démos.",
+    "Je développe des applications web depuis 2020, en JavaScript et TypeScript, autour de React côté interface et de Node côté serveur. L'essentiel vient de SKALES, un éditeur de SaaS B2B dont les clients sont des laboratoires de recherche et des structures de santé : j'y suis entré en stage et j'y suis resté près de cinq ans, sur la plateforme, sur la bibliothèque de composants et sur les applications livrées aux clients.",
+    "Je travaille en TypeScript strict du modèle de données à l'interface, avec Next.js et Express, PostgreSQL via Prisma, et des tests écrits en même temps que le code. Mon master d'informatique à Paris-Saclay était spécialisé en interaction homme-machine, ce qui me sert surtout à discuter une maquette sans traducteur et à savoir ce qu'elle coûtera à construire.",
   ],
   email: 'alexandre.giraud1995@gmail.com',
   socials: [

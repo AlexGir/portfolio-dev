@@ -11,7 +11,7 @@ src/
     layout.tsx           root layout, fonts, ThemeScript, metadata
     page.tsx             landing: hero / projets / stack / parcours / à propos /
                          recommandations / FAQ / contact
-    work/                /work index + /work/[slug] case study template
+    work/[slug]/         case study template (two studies published)
     not-found.tsx, robots.ts, sitemap.ts
   components/
     site-header.tsx      sticky nav + mobile menu (client)
@@ -21,10 +21,11 @@ src/
     ui/                  Container, Section, RichText
     sections/            Hero, ProfileSummary, Stack, Experience, Projects,
                          Testimonials, Faq, Contact (+ ContactForm)
-    case-study/          cover art, meta grid, process step, decision table,
+    case-study/          meta grid, process step, decision table,
                          code sample, impact grid, prev/next nav, read tracker
-  content/               profile · stack · experience · testimonials · faq ·
-                         case-studies (edit these, nothing else)
+  content/               profile · stack · experience · projects ·
+                         testimonials · faq · case-studies
+                         (edit these, nothing else)
   lib/
     env.ts               NEXT_PUBLIC_* configuration
     api.ts               fetch wrapper (ApiError)

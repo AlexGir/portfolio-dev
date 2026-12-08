@@ -20,7 +20,7 @@ export const faq: FaqEntry[] = [
     question: 'Quelle est ton expérience technique, concrètement ?',
     answer: [
       "J'ai commencé en sortie d'université dans une structure de type start-up, ce qui m'a donné une bonne autonomie sur l'apprentissage de nouvelles technologies. Depuis 2020, je développe des applications web : JavaScript et TypeScript, React et Next.js côté interface, Node, Express et Moleculer côté serveur, PostgreSQL pour les données.",
-      "Je ne m'arrête pas au code applicatif. Tests automatisés, images Docker, CI, mise en production et mesure d'audience font partie de ce que je livre. Les études de cas de ce site détaillent les décisions prises et ce qu'elles ont coûté.",
+      "J'écris les tests en même temps que le code, et je sais mettre en production ce que je développe. Les deux études de cas de ce site détaillent les décisions que j'ai prises sur mes propres projets, et ce qu'elles ont coûté.",
     ],
   },
   {

@@ -63,8 +63,8 @@ toute modification du nom, du rôle ou de l'accroche dans
 ## Contenu
 
 Tout le contenu éditorial est du TypeScript typé dans
-`apps/web/src/content/` : `profile`, `stack`, `experience`, `testimonials`, `faq`
-et `case-studies`. Rien n'est récupéré à l'exécution, et des tests vérifient
+`apps/web/src/content/` : `profile`, `stack`, `experience`, `projects`,
+`testimonials`, `faq` et `case-studies`. Rien n'est récupéré à l'exécution, et des tests vérifient
 les invariants (slugs uniques, étapes numérotées, extraits de code légendés,
 liens de projet justifiés quand ils manquent).
 

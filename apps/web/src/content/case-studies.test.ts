@@ -71,14 +71,6 @@ describe('case studies content', () => {
     }
   });
 
-  it('cover tones are valid hex colours', () => {
-    const hex = /^#[0-9a-f]{6}$/i;
-    for (const study of caseStudies) {
-      expect(study.cover.primary).toMatch(hex);
-      expect(study.cover.secondary).toMatch(hex);
-    }
-  });
-
   it('gives every code sample a locatable filename and a caption that explains it', () => {
     const samples = allCodeSamples();
     expect(samples.length, 'a developer portfolio with no code shown').toBeGreaterThan(0);

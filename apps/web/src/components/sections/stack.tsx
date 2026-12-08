@@ -17,7 +17,7 @@ export function Stack() {
       id="stack"
       eyebrow="Stack"
       title="Compétences"
-      lead="Ce sur quoi j'interviens concrètement, du schéma de base de données jusqu'au serveur qui sert la page."
+      lead="Ce sur quoi j'interviens concrètement, côté interface comme côté serveur."
     >
       <div className="reveal">
         <p className="eyebrow text-muted">Au quotidien</p>

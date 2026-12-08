@@ -42,9 +42,9 @@ describe('<Hero />', () => {
 });
 
 describe('<ProfileSummary />', () => {
-  it('renders the short bio, not the long one', () => {
+  it('renders both paragraphs of the bio', () => {
     render(<ProfileSummary />);
-    for (const paragraph of profile.bioShort) {
+    for (const paragraph of profile.bio) {
       expect(screen.getByText(normalise(paragraph))).toBeInTheDocument();
     }
   });

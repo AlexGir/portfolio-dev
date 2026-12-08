@@ -1,17 +1,9 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('case studies', () => {
-  test('the work index lists every project and links to its case study', async ({ page }) => {
-    await page.goto('/work');
-    await expect(page.getByRole('heading', { level: 1, name: 'Projets' })).toBeVisible();
-
-    const links = page.getByRole('link', { name: /Lire l'étude de cas/ });
-    await expect(links).toHaveCount(4);
-  });
-
   test('a homepage project row opens its full case study', async ({ page }) => {
-    // The one-page layout labels these "Étude de cas"; the /work index keeps
-    // the longer "Lire l'étude de cas" of the cards, hence two labels.
+    // There is no /work index: the home page is the index, and only the two
+    // projects whose code is mine have a case study behind them.
     await page.goto('/');
     await page
       .getByRole('link', { name: /^Étude de cas/ })
@@ -26,17 +18,32 @@ test.describe('case studies', () => {
     }
   });
 
-  test('case study navigation links to another project', async ({ page }) => {
-    await page.goto('/work/skales-refonte-plateforme');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Refondre une plateforme');
+  test('case study navigation links to the other study', async ({ page }) => {
+    await page.goto('/work/monorepo-en-production');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Un monorepo en production',
+    );
 
     await page
-      .getByRole('navigation', { name: 'Autres projets' })
+      .getByRole('navigation', { name: 'Autres études de cas' })
       .getByRole('link')
       .first()
       .click();
     await expect(page).toHaveURL(/\/work\/.+/);
-    await expect(page).not.toHaveURL(/\/work\/skales-refonte-plateforme$/);
+    await expect(page).not.toHaveURL(/\/work\/monorepo-en-production$/);
+  });
+
+  test('a case study goes back to the one page', async ({ page }) => {
+    await page.goto('/work/monorepo-en-production');
+    await expect(page.getByRole('link', { name: /Retour aux projets/ })).toHaveAttribute(
+      'href',
+      '/#work',
+    );
+  });
+
+  test('the retired /work index is gone', async ({ page }) => {
+    const response = await page.goto('/work');
+    expect(response?.status()).toBe(404);
   });
 
   test('a public project links its repository', async ({ page }) => {

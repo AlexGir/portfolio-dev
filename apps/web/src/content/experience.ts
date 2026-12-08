@@ -37,23 +37,13 @@ export const positions: Position[] = [
     period: 'Depuis juin 2025',
     role: 'Développeur full stack freelance',
     org: 'Indépendant',
-    context: 'Missions et projets personnels construits seul, de la conception à la production.',
+    context: 'Missions et projets personnels, construits seul de bout en bout.',
     bullets: [
-      'Monorepo complet mis en production : Next.js 15 et Express 5, PostgreSQL via Prisma, flux OAuth2 écrit à la main, une centaine de tests automatisés.',
-      'Exploitation du serveur comprise : images Docker, reverse proxy Traefik, CI GitHub Actions, et un déploiement automatique en 2 min 20 sans étape manuelle.',
-      'Lecteur de livres audio en Python : extraction PDF et EPUB, synthèse vocale française en local à 1,40x le temps réel sur un seul cœur, sans GPU.',
+      'Monorepo complet mis en production : Next.js 15 et Express 5, PostgreSQL via Prisma, flux OAuth2 écrit à la main, une centaine de tests automatisés, et le déploiement qui va avec.',
+      'Lecteur de livres audio en Python : extraction PDF et EPUB, puis synthèse vocale française en local à 1,40x le temps réel sur un seul cœur et sans GPU.',
       'Usage des agents IA dans le travail de développement, évalué sur de vraies tâches plutôt que sur des démonstrations.',
     ],
-    tags: [
-      'TypeScript',
-      'Next.js',
-      'Express',
-      'PostgreSQL',
-      'Prisma',
-      'Docker',
-      'GitHub Actions',
-      'Python',
-    ],
+    tags: ['TypeScript', 'Next.js', 'Express', 'PostgreSQL', 'Prisma', 'Python', 'Docker'],
   },
   {
     period: '2021 · 2025',
@@ -62,8 +52,8 @@ export const positions: Position[] = [
     context:
       "Éditeur de SaaS B2B pour des laboratoires de recherche, des structures de santé et des équipes d'innovation.",
     bullets: [
-      "Refonte de la plateforme de gestion de projets sans interruption de service : parcours critique ramené de 15 à 7 étapes, et 17 à 20 % de projets supplémentaires menés jusqu'au bout, mesurés avec l'instrumentation que j'ai posée.",
-      "Initiateur du design system et co-développeur de la bibliothèque React partagée par tout l'écosystème : environ 200 composants, thémables à l'exécution pour chaque client sans qu'une ligne de composant change.",
+      "Refonte de la plateforme de gestion de projets sans jamais interrompre le service, par incréments livrables : modèle de droits, affichage selon le rôle de l'utilisateur, libellés et thèmes propres à chaque organisation.",
+      "Co-développeur de la bibliothèque React partagée par tout l'écosystème : environ 200 composants dont les couleurs et les libellés sont résolus à l'exécution, pour qu'un même composant serve tous les clients. J'en tenais aussi le design system.",
       "Applications clientes livrées de l'interface au service, dans un rythme Scrum avec livraisons par incréments et revue de code.",
     ],
     tags: ['React', 'Node.js', 'Moleculer', 'Material UI', 'Design system', 'Mocha', 'Scrum'],
@@ -74,10 +64,10 @@ export const positions: Position[] = [
     org: 'SKALES',
     context: "Stage d'entrée dans l'entreprise, prolongé en CDI.",
     bullets: [
-      "Audit d'interface de Simptopy, la plateforme web de l'entreprise, puis refonte complète du parcours.",
+      "Refonte de Simptopy, la plateforme web de l'entreprise, de l'audit de l'existant jusqu'au développement des écrans.",
       "Première prise en main de la stack que j'ai gardée ensuite : React, Node, et les tests sous Mocha.",
     ],
-    tags: ['React', 'Node.js', 'Mocha', 'Audit UX'],
+    tags: ['React', 'Node.js', 'Mocha'],
   },
 ];
 

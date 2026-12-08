@@ -69,11 +69,12 @@ export const stackAreas: StackArea[] = [
       'TypeScript strict',
       'ESLint / Prettier',
       'Revue de code',
+      'Git',
     ],
   },
   {
     title: 'Infra & déploiement',
-    summary: "Je livre jusqu'au serveur : image, reverse proxy, CI, mesure.",
+    summary: 'De quoi mettre en ligne et exploiter ce que je développe.',
     skills: [
       'Docker',
       'Docker Compose',
