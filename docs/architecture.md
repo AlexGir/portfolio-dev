@@ -62,10 +62,12 @@ requises ferait tomber l'API entière au premier déploiement précédant la con
 Resend. Quand elles manquent, `POST /contact` répond 503 et le client affiche l'adresse
 directe.
 
-**Aucune bibliothèque d'animation.** Les apparitions sont en CSS pur
-(`animation-timeline: view()`), sous `@supports` et `prefers-reduced-motion`. Une animation
-pilotée en JavaScript peut laisser du contenu invisible si elle ne se déclenche pas, ce qui
-est arrivé sur le premier site avec framer-motion.
+**Aucune apparition au défilement, et aucune bibliothèque d'animation.** Rien n'anime
+l'arrivée du contenu : faire apparaître chaque section donne un effet diaporama, et on lit
+un CV en diagonale. Ce qui bouge répond au lecteur, en CSS pur sous `@supports` et
+`prefers-reduced-motion`. Une animation pilotée en JavaScript peut en plus laisser du
+contenu invisible si elle ne se déclenche pas, ce qui est arrivé sur le premier site avec
+framer-motion.
 
 **Aucun extrait de code dans les études de cas.** Une étude de cas sert à expliquer ce qui
 a été décidé ; le dépôt sert à lire le code. Empiler les deux donne une page qui se lit

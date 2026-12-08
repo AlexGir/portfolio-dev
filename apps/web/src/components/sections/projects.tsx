@@ -19,7 +19,7 @@ export function Projects() {
       title="Projets"
       lead="Deux projets menés chez SKALES et deux projets personnels dont le code est à moi."
     >
-      <ul className="reveal-group">
+      <ul>
         {projects.map((project) => (
           <li
             key={project.name}

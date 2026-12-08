@@ -20,7 +20,7 @@ export function Faq() {
       title="Questions, réponses"
       lead="Les questions qui arrivent de toute façon dans les cinq premières minutes."
     >
-      <ul className="reveal-group">
+      <ul>
         {faq.map((entry) => (
           <li key={entry.question} className="border-t border-border first:border-t-0">
             <details className="group py-5">

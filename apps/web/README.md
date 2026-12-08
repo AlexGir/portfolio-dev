@@ -89,10 +89,13 @@ to `localStorage`, which then wins. Tokens are defined in `app/globals.css`;
 the accent exists in three roles because no single green is accessible in every
 context.
 
-Entrance and scroll reveals are pure CSS (`@keyframes` and
-`animation-timeline: view()`), gated by `@supports` and
-`prefers-reduced-motion`. No JavaScript animation library: one can leave content
-stuck invisible if a transition never starts, which happened on the sibling
-project. When tuning a reveal, keep in mind that an element at the very bottom
-of the document can never reach a late `cover` percentage and would stay half
-transparent forever.
+Motion follows one rule: **nothing animates the arrival of content, everything
+animates in response to the reader.** There are no scroll-triggered reveals —
+fading sections in as they arrive turns the page into a slideshow and fights
+the skimming a CV is read with. What is left is the hero entrance on load, a
+reading-progress bar driven by `animation-timeline: scroll()`, one slow drift
+on the hero's colour field, and hover states.
+
+All of it is CSS, gated by `@supports` and `prefers-reduced-motion`. No
+JavaScript animation library: one can leave content stuck invisible if a
+transition never starts, which happened on the sibling project.

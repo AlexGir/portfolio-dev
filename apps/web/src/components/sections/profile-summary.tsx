@@ -13,7 +13,7 @@ import { RichText } from '../ui/rich-text';
 export function ProfileSummary() {
   return (
     <Section id="profil" eyebrow="Profil" title="En deux paragraphes">
-      <div className="reveal-group max-w-3xl">
+      <div className="max-w-3xl">
         {profile.bio.map((paragraph, index) => (
           <p
             key={index}

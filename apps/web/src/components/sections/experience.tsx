@@ -19,7 +19,7 @@ export function Experience() {
       title="Expériences"
       lead="Cinq ans dans une équipe produit qui livrait toutes les deux semaines, puis en freelance sur mes propres projets."
     >
-      <ol className="reveal-group">
+      <ol>
         {positions.map((position) => (
           <li
             key={`${position.org}-${position.period}`}
@@ -63,7 +63,7 @@ export function Experience() {
       <div className="mt-12 border-t-2 border-rule pt-8">
         <h3 className="eyebrow text-muted">Formation</h3>
 
-        <ul className="reveal-group mt-5">
+        <ul className="mt-5">
           {education.map((entry) => (
             <li
               key={entry.title}

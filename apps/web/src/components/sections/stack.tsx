@@ -19,7 +19,7 @@ export function Stack() {
       title="Compétences"
       lead="Ce sur quoi j'interviens concrètement, côté interface comme côté serveur."
     >
-      <div className="reveal">
+      <div className="core-skills">
         <p className="eyebrow text-muted">Au quotidien</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {coreSkills.map((skill) => (
@@ -33,7 +33,7 @@ export function Stack() {
         </ul>
       </div>
 
-      <ul className="reveal-group mt-12 grid gap-px bg-border sm:grid-cols-2">
+      <ul className="areas mt-12 grid gap-px bg-border sm:grid-cols-2">
         {stackAreas.map((area, index) => (
           <li
             key={area.title}

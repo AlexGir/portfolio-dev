@@ -148,9 +148,15 @@ Cibler un package : `pnpm --filter @devfolio/web test`.
 
 ### Pièges déjà rencontrés (hérités de portfolio-platform)
 
-- **Pas de bibliothèque d'animation JS.** Les apparitions passent par `animation-timeline:
-view()` en CSS, sous `@supports` et `prefers-reduced-motion`. Terminer la plage d'animation
-  trop tard laisse un élément de bas de page à moitié transparent pour toujours.
+- **Pas de bibliothèque d'animation JS**, et **pas d'apparition au défilement**. Faire
+  apparaître chaque section à son arrivée donne un effet diaporama : le lecteur attend un
+  texte déjà chargé, et la lecture en diagonale, qui est la façon dont on lit un CV, se
+  bat contre la page. Ce qui reste est en CSS pur, sous `@supports` et
+  `prefers-reduced-motion` : l'entrée du hero au chargement, la barre de progression
+  (`animation-timeline: scroll()`), la dérive du champ d'accent, et les survols.
+- **Une animation en boucle ne s'arrête pas avec `animation-duration: 0.01ms`.** Sous
+  `prefers-reduced-motion: reduce`, il faut aussi `animation-iteration-count: 1`, sinon
+  elle tourne aussi vite que le navigateur peint.
 - **Ne jamais lancer la suite e2e pendant que `pnpm dev` tourne** : le `next build` de
   Playwright écrase le `.next` du serveur de développement, qui répond alors 500 partout.
   Récupération : arrêter le serveur, `rm -rf apps/web/.next`, relancer.

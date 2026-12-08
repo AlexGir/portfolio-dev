@@ -17,7 +17,7 @@ export function Testimonials() {
       title="Recommandations"
       lead="Des personnes avec qui j'ai travaillé au quotidien : deux développeurs et un chef de projet."
     >
-      <ul className="reveal-group grid gap-px bg-border sm:grid-cols-2">
+      <ul className="grid gap-px bg-border sm:grid-cols-2">
         {testimonials.map((testimonial, index) => (
           <li
             key={testimonial.author}

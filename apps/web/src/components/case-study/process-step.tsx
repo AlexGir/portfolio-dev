@@ -19,17 +19,13 @@ export function ProcessStep({ step }: { step: ProcessStepData }) {
       </span>
 
       <div className="min-w-0">
-        {/* Only the prose reveals: a step with a table under it can be taller
-            than the viewport, and revealing the whole thing would drag. */}
-        <div className="reveal">
-          <h3 className="display-sm max-w-2xl font-display">{step.title}</h3>
-          <div className="mt-5 max-w-2xl space-y-4 text-fg/85">
-            {step.body.map((paragraph, i) => (
-              <p key={i}>
-                <RichText>{paragraph}</RichText>
-              </p>
-            ))}
-          </div>
+        <h3 className="display-sm max-w-2xl font-display">{step.title}</h3>
+        <div className="mt-5 max-w-2xl space-y-4 text-fg/85">
+          {step.body.map((paragraph, i) => (
+            <p key={i}>
+              <RichText>{paragraph}</RichText>
+            </p>
+          ))}
         </div>
 
         {step.table ? <DecisionTable table={step.table} /> : null}

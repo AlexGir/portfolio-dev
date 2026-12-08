@@ -35,9 +35,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Modifié
 
-- Deuxième couche d'animation, toujours sans bibliothèque JavaScript : barre de progression
-  de lecture sur le filet du header (`animation-timeline: scroll()`), filets de section qui
-  se tracent à l'arrivée (`animation-timeline: view()`), dérive lente du champ d'accent du
+- **Plus aucune apparition au défilement.** Les classes `.reveal` et `.reveal-group`,
+  héritées de `portfolio-platform`, sont retirées du CSS et des quatorze endroits qui les
+  portaient : faire apparaître chaque section à son arrivée donnait un effet diaporama, et
+  on lit un CV en diagonale.
+- Deuxième couche d'animation à la place, toujours sans bibliothèque JavaScript et en
+  réponse au lecteur plutôt qu'à l'arrivée du contenu : barre de progression de lecture sur
+  le filet du header (`animation-timeline: scroll()`), dérive lente du champ d'accent du
   hero, soulignement balayé sur les liens de navigation, flèche qui avance au survol, et
   puces de compétences qui se lèvent.
 - Correction : sous `prefers-reduced-motion: reduce`, une animation en boucle gardait sa

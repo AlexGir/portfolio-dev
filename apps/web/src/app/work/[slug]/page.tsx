@@ -125,7 +125,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               ) : null}
             </section>
 
-            <div className="reveal-group mt-20 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div className="mt-20 grid gap-x-12 gap-y-10 lg:grid-cols-2">
               <div>
                 <h2 className="eyebrow text-accent-text dark:text-accent">Le problème</h2>
                 <div className="mt-5 space-y-4 leading-relaxed text-fg/85">
@@ -150,7 +150,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
             <div className="rule-strong mt-20 pt-12">
               <p className="eyebrow text-accent-text dark:text-accent">Démarche</p>
-              <p className="display-md reveal mt-5 max-w-3xl font-display">{study.approachIntro}</p>
+              <p className="display-md mt-5 max-w-3xl font-display">{study.approachIntro}</p>
               <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2">
                 {study.methods.map((method) => (
                   <li
