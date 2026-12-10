@@ -180,10 +180,18 @@ sans remettre un bandeau : cela sort du périmètre de la simple mesure d'audien
 
 ## 7. Dépannage
 
-| Symptôme                                                    | Cause probable et correctif                                                                                                 |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Certificat non émis, 404 Traefik                            | DNS pas encore propagé, ou étiquette `traefik.enable=true` absente. Vérifier `dig`, puis `docker logs traefik-traefik-1`.   |
-| Traefik ne voit plus aucun service                          | `Cannot connect to the Docker daemon` dans ses logs : `docker restart traefik-traefik-1`.                                   |
-| Le conteneur `api` tourne mais le formulaire échoue         | DNS `api.dev` absent ou certificat non émis. Le site s'affiche quand même : l'erreur est côté navigateur, pas côté serveur. |
-| Le site est à jour mais les événements Umami n'arrivent pas | Les variables ont changé sans reconstruction de l'image. `up -d --build web`.                                               |
-| Le formulaire répond 503                                    | Resend non configuré. Voir §5. Le site reste utilisable.                                                                    |
+| Symptôme                                                    | Cause probable et correctif                                                                                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Certificat non émis, 404 Traefik                            | DNS pas encore propagé, ou étiquette `traefik.enable=true` absente. Vérifier `dig`, puis `docker logs traefik-traefik-1`.                                                      |
+| Traefik ne voit plus aucun service                          | `Cannot connect to the Docker daemon` dans ses logs : `docker restart traefik-traefik-1`.                                                                                      |
+| Le conteneur `api` tourne mais le formulaire échoue         | DNS `api.dev` absent ou certificat non émis. Le site s'affiche quand même : l'erreur est côté navigateur, pas côté serveur.                                                    |
+| Le site est à jour mais les événements Umami n'arrivent pas | Les variables ont changé sans reconstruction de l'image. `up -d --build web`.                                                                                                  |
+| Le formulaire répond 503                                    | Resend non configuré. Voir §5. Le site reste utilisable.                                                                                                                       |
+| `api.dev` répond `404 page not found`                       | C'est le backend par défaut de Traefik : le conteneur `api` n'est pas debout, donc ses étiquettes ont disparu. `docker compose -f infra/compose.prod.yaml logs --tail 40 api`. |
+
+> **Une variable vide n'est pas une variable absente.** `RESEND_API_KEY=` sans rien après
+> le signe vaut une chaîne vide, que `.optional()` n'accepte pas. L'API tombait alors au
+> démarrage, en boucle, et Traefik répondait 404 faute de conteneur à router. Le schéma
+> traite désormais une valeur vide comme absente, et `prod.env.example` commente les lignes
+> facultatives au lieu de les livrer vides. C'est arrivé au premier déploiement de ce site,
+> le 10 décembre 2026.
