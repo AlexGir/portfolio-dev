@@ -8,6 +8,24 @@ et d'autres projets. Ce stack s'y ajoute sans rien déplacer.
 > Ne jamais y ajouter un second proxy ni lier 80/443 depuis ce stack : cela casserait la
 > production des autres projets, pas seulement celle-ci.
 
+## 0. Où en est la mise en ligne
+
+Rien ne tourne encore : `dev.alexandregiraud.tech` arrive bien sur le VPS mais la poignée
+de main TLS échoue, parce que Traefik n'a ni route ni certificat pour un service qui
+n'existe pas. État constaté le 10 décembre 2026 :
+
+| Étape                           | État                                  |
+| ------------------------------- | ------------------------------------- |
+| DNS `dev`                       | fait, répond `72.61.195.193`          |
+| DNS `api.dev`                   | **manquant**, le domaine n'existe pas |
+| `/opt/portfolio-dev` sur le VPS | à créer, §2                           |
+| `infra/.env`                    | à écrire, §3                          |
+| Secrets et variable GitHub      | aucun défini, §4                      |
+
+L'ordre compte sur un point : le job `deploy` fait `git reset --hard origin/main`, et la
+première installation clone `main`. Fusionner d'abord ce qui doit être en ligne, déployer
+ensuite, sinon la première version publiée est l'ancienne et il faut recommencer.
+
 ## 1. DNS
 
 Deux enregistrements A vers l'IP du VPS, chez le registrar du domaine :
@@ -20,12 +38,19 @@ Deux enregistrements A vers l'IP du VPS, chez le registrar du domaine :
 Let's Encrypt délivre sans problème pour un sous-domaine de troisième niveau comme
 `api.dev.alexandregiraud.tech` (ce n'est pas un certificat joker).
 
+`dev` est déjà en place. Il ne reste que `api.dev`, sans quoi le conteneur `api` démarrera
+mais restera injoignable, et le formulaire de contact échouera depuis le navigateur alors
+que le site s'affichera normalement.
+
 Vérifier avant d'aller plus loin, sinon l'émission du certificat échouera :
 
 ```bash
 dig +short dev.alexandregiraud.tech
 dig +short api.dev.alexandregiraud.tech
 ```
+
+Les deux doivent renvoyer la même IP. Attendre que ce soit le cas avant le §2 : Let's
+Encrypt refuse plusieurs fois d'affilée puis met le domaine en quarantaine pour une heure.
 
 ## 2. Premier déploiement sur le VPS
 
@@ -52,13 +77,24 @@ curl -sI https://dev.alexandregiraud.tech | head -1
 
 ## 3. Variables d'environnement
 
-Tout est documenté dans `infra/prod.env.example`. Les deux points à ne pas rater :
+Tout est documenté dans `infra/prod.env.example`. Une seule variable est réellement
+obligatoire, `WEB_ORIGIN` : le schéma Zod de `apps/api/src/config/env.ts` donne une valeur
+par défaut à `NODE_ENV` et `API_PORT`, et rend les trois variables Resend facultatives.
 
-- **Générer les secrets avec `openssl rand -hex`, jamais `-base64`.** Un `/` dans une valeur
-  qui finit dans une URL casse la chaîne de connexion. C'est déjà arrivé sur ce VPS.
+**Il n'y a aucun secret à générer dans ce stack.** Pas de base, pas de JWT, pas de session :
+la seule valeur sensible est la clé Resend, et elle vient de Resend. La consigne
+`openssl rand -hex` héritée de `portfolio-platform` ne s'applique donc à rien ici. Elle reste
+vraie le jour où une base apparaîtrait, pas avant.
+
+Le point à ne pas rater :
+
 - **`NEXT_PUBLIC_*` est inliné dans le bundle au moment du build.** Après les avoir changées,
   `docker compose -f infra/compose.prod.yaml up -d --build web` est obligatoire : un simple
   `restart` ne les prendra pas.
+
+Le fichier doit s'appeler `infra/.env` et pas autre chose : `docker compose -f
+infra/compose.prod.yaml` prend `infra/` comme répertoire de projet, donc un `.env` posé à la
+racine du dépôt ne serait lu ni pour `env_file`, ni pour les variables du compose.
 
 ## 4. Déploiement automatique
 
@@ -144,10 +180,10 @@ sans remettre un bandeau : cela sort du périmètre de la simple mesure d'audien
 
 ## 7. Dépannage
 
-| Symptôme                                                    | Cause probable et correctif                                                                                                |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Certificat non émis, 404 Traefik                            | DNS pas encore propagé, ou étiquette `traefik.enable=true` absente. Vérifier `dig`, puis `docker logs traefik-traefik-1`.  |
-| Traefik ne voit plus aucun service                          | `Cannot connect to the Docker daemon` dans ses logs : `docker restart traefik-traefik-1`.                                  |
-| Le build de l'image web échoue sur `next/font`              | Récupération réseau des polices au build. Relancer **ce job seul** (`gh run rerun --job <id>`) avant de chercher ailleurs. |
-| Le site est à jour mais les événements Umami n'arrivent pas | Les variables ont changé sans reconstruction de l'image. `up -d --build web`.                                              |
-| Le formulaire répond 503                                    | Resend non configuré. Voir §5. Le site reste utilisable.                                                                   |
+| Symptôme                                                    | Cause probable et correctif                                                                                                 |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Certificat non émis, 404 Traefik                            | DNS pas encore propagé, ou étiquette `traefik.enable=true` absente. Vérifier `dig`, puis `docker logs traefik-traefik-1`.   |
+| Traefik ne voit plus aucun service                          | `Cannot connect to the Docker daemon` dans ses logs : `docker restart traefik-traefik-1`.                                   |
+| Le conteneur `api` tourne mais le formulaire échoue         | DNS `api.dev` absent ou certificat non émis. Le site s'affiche quand même : l'erreur est côté navigateur, pas côté serveur. |
+| Le site est à jour mais les événements Umami n'arrivent pas | Les variables ont changé sans reconstruction de l'image. `up -d --build web`.                                               |
+| Le formulaire répond 503                                    | Resend non configuré. Voir §5. Le site reste utilisable.                                                                    |
