@@ -43,6 +43,30 @@ describe('loadConfig', () => {
     expect(config.CONTACT_TO_EMAIL).toBeUndefined();
   });
 
+  it('treats an empty contact variable as absent, like a .env copied from the example', () => {
+    // The real failure was not a missing variable but an empty one: the example
+    // file ships `RESEND_API_KEY=`, and the API crash-looped on it in prod.
+    const config = loadConfig({
+      ...base,
+      RESEND_API_KEY: '',
+      CONTACT_FROM_EMAIL: '',
+      CONTACT_TO_EMAIL: '',
+    });
+    expect(config.RESEND_API_KEY).toBeUndefined();
+    expect(config.CONTACT_FROM_EMAIL).toBeUndefined();
+    expect(config.CONTACT_TO_EMAIL).toBeUndefined();
+  });
+
+  it('falls back to the defaults when a defaulted variable is left empty', () => {
+    const config = loadConfig({ ...base, NODE_ENV: '', API_PORT: '' });
+    expect(config.NODE_ENV).toBe('development');
+    expect(config.API_PORT).toBe(4000);
+  });
+
+  it('still rejects an empty WEB_ORIGIN, which has no fallback to fall back to', () => {
+    expect(() => loadConfig({ WEB_ORIGIN: '' })).toThrow(/WEB_ORIGIN/);
+  });
+
   it('rejects a malformed contact address when one is provided', () => {
     expect(() => loadConfig({ ...base, CONTACT_TO_EMAIL: 'nope' })).toThrow(/CONTACT_TO_EMAIL/);
   });

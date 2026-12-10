@@ -162,5 +162,9 @@ Cibler un package : `pnpm --filter @devfolio/web test`.
   Récupération : arrêter le serveur, `rm -rf apps/web/.next`, relancer.
 - **Secrets d'infra en `openssl rand -hex`, jamais `-base64`** : un `/` dans une valeur qui
   finit dans une URL casse la chaîne de connexion.
+- **Une variable d'environnement vide n'est pas absente.** `RESEND_API_KEY=` vaut `''`, que
+  `.optional()` refuse : l'API tombait au démarrage en boucle, et Traefik répondait
+  `404 page not found` faute de conteneur à router. Tout champ facultatif ou à valeur par
+  défaut passe par `envValue()` dans `apps/api/src/config/env.ts`.
 - **Une CI verte sur la PR ne garantit rien sur `main`** : un test instable y bloque le
   déploiement en silence. Vérifier le run après fusion.
