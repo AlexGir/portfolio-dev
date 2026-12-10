@@ -88,72 +88,37 @@
  * utility layer whatever its specificity, which is what lets them restyle
  * components from here instead of threading classes through the markup. The
  * trade is that they lean on class names that are in the HTML
- * (`.grain`, `li.group`), so a component rewritten with different utilities
+ * (`.grain`, `#stack`), so a component rewritten with different utilities
  * would silently drop out. They are kept few and grouped here for that reason.
  */
 
 /*
- * The four inks rotate down the list. The ink is set once on each group item
- * and inherits, so the counter and that group's skill chips always agree.
- * `.reveal-group` is the outer list's own class and is what distinguishes it
- * from the nested skill lists, which must not rotate on their own index.
+ * The four inks rotate down the skills grid. The ink is set once on each area
+ * block and inherits, so that area's bullet and its skill chips always agree.
+ * `.areas` is the outer list's own class and is what distinguishes it from the
+ * nested skill lists, which must not rotate on their own index.
  */
-#stack .reveal-group > li {
+#stack .areas > li {
   --ink: var(--color-ink-1);
 }
-#stack .reveal-group > li:nth-child(4n + 2) {
+#stack .areas > li:nth-child(4n + 2) {
   --ink: var(--color-ink-2);
 }
-#stack .reveal-group > li:nth-child(4n + 3) {
+#stack .areas > li:nth-child(4n + 3) {
   --ink: var(--color-ink-3);
 }
-#stack .reveal-group > li:nth-child(4n) {
+#stack .areas > li:nth-child(4n) {
   --ink: var(--color-ink-4);
 }
 
-/* The expertise index reads as a filled counter, not a small numeral. */
-#stack .numeral {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--color-ink-fg);
-  font-weight: 700;
-}
-
-/* Skill chips pick up their group's ink. */
+/*
+ * Skill chips pick up their area's ink. Only the chips inside an area block
+ * match: the "au quotidien" shortlist above the grid is a list of its own, not
+ * nested in an area, so it keeps its square accent border.
+ */
 #stack li li {
   border-radius: 999px;
   border-color: var(--ink);
-}
-
-/*
- * Code samples.
- *
- * No syntax highlighter: a portfolio that ships a 40 kB tokenizer to colour
- * twelve lines of TypeScript has made the wrong trade. The sample is a plain
- * `<pre>`, so it is copyable, selectable and legible with CSS disabled; the
- * mono face and the filename header carry the "this is code" signal instead.
- *
- * `overflow-x: auto` rather than wrapping: a wrapped line of code is a line
- * that reads wrong, and the samples are kept short enough that the scrollbar
- * is a last resort on a phone.
- */
-.code-sample pre {
-  overflow-x: auto;
-  tab-size: 2;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 639px) {
-  .code-sample pre {
-    font-size: 0.75rem;
-  }
 }
 
 /* The hero's accent field, present enough to read as a colour, not a tint. */
@@ -173,38 +138,6 @@
 @media (min-width: 1024px) {
   section.grain .display-xl {
     margin-left: -2.5rem;
-  }
-}
-
-/*
- * Project covers alternate side to side, which makes the list read as a
- * sequence of objects rather than rows. Below `sm` the card is a single stacked
- * column, so the override only applies once the two-column layout exists.
- *
- * The cover keeps its 17rem width up to `2xl`, deliberately. Widening it
- * earlier squeezes the summary beside it: measured at 1280px, a 21rem cover
- * drops that paragraph to ~46 characters per line, well under a comfortable
- * measure, and this is the block a visitor reads before deciding to open a case
- * study. The section is indented by 13.5rem from `lg`, so the room only exists
- * on a genuinely wide screen.
- */
-@media (min-width: 640px) {
-  li.group:nth-child(even) > a {
-    grid-template-columns: 1fr minmax(0, 17rem);
-  }
-
-  li.group:nth-child(even) > a > div:first-child {
-    order: 2;
-  }
-}
-
-@media (min-width: 1536px) {
-  li.group > a {
-    grid-template-columns: minmax(0, 22rem) 1fr;
-  }
-
-  li.group:nth-child(even) > a {
-    grid-template-columns: 1fr minmax(0, 22rem);
   }
 }
 
@@ -312,6 +245,13 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      /*
+       * Required alongside the duration. A looping animation (the availability
+       * dot, the hero's accent field) with a 0.01ms duration does not stop, it
+       * runs as fast as the browser will paint it — the opposite of what the
+       * preference asks for. Capping the count ends it after one pass.
+       */
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -419,69 +359,154 @@
   .animate-fade-up {
     animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+}
 
-  /*
-   * Scroll-triggered reveal, as pure progressive enhancement.
-   *
-   * `animation-timeline: view()` is driven entirely by the compositor: there is
-   * no observer, no hydration step and no JS at all, so it cannot leave content
-   * stuck at opacity 0 — the failure mode that got framer-motion removed from
-   * this app (see CHANGELOG, PR #6). Browsers without support simply skip the
-   * @supports block and render the content in its final state.
-   */
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(32px);
+/*
+ * ---------------------------------------------------------------------------
+ * Motion
+ * ---------------------------------------------------------------------------
+ * One rule decides what belongs here: nothing animates the arrival of content,
+ * everything animates in response to the reader.
+ *
+ * So there are no scroll-triggered reveals. Fading each section in as it
+ * arrives turns a page into a slideshow: the reader waits for text that is
+ * already downloaded, scrolling back up replays it, and skimming — which is
+ * exactly what someone does on a CV — fights the page the whole way. What is
+ * left is the entrance on load (above the fold, once), a progress indicator
+ * the reader drives by scrolling, one ambient drift, and hover states.
+ *
+ * No animation library either: the one tried on the sibling project could
+ * leave content stuck at opacity 0 when a transition never fired (see
+ * CHANGELOG), and nothing here is worth that risk.
+ *
+ * Every rule is progressive enhancement, and each sits inside
+ * `prefers-reduced-motion: no-preference`, which is stricter than relying on
+ * the global reduce override above: a scroll-driven animation ignores its
+ * duration, so zeroing the duration would not stop it.
+ *
+ * These rules are unlayered, like the ones at the top of this file, so they
+ * outrank Tailwind's utility layer.
+ */
+
+/* --- Reading progress ---------------------------------------------------- */
+
+/*
+ * A 2px accent bar on the header's own rule, filling as the document scrolls.
+ * Driven by `scroll(root)`, so there is no scroll listener, no state and
+ * nothing to hydrate; `scaleX` keeps it on the compositor.
+ *
+ * Hidden by default rather than shown at zero width: without the timeline it
+ * would be a permanent empty bar, and a progress indicator that never moves is
+ * worse than none.
+ */
+.progress-bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+
+    .progress-bar {
+      display: block;
+      position: absolute;
+      bottom: calc(var(--rule-width) * -1);
+      left: 0;
+      width: 100%;
+      height: var(--rule-width);
+      transform-origin: 0 50%;
+      background: var(--color-accent);
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* --- The hero's accent field --------------------------------------------- */
+
+/*
+ * A very slow drift on the blurred colour field, slower than anything a reader
+ * consciously tracks: it keeps the page from looking like a screenshot without
+ * asking for attention. 26s and a 4% travel are deliberately below the
+ * threshold where it reads as an animation.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-3%, 4%, 0) scale(1.08);
     }
   }
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      /*
-       * Range tuning, the whole difficulty of a scroll-driven reveal:
-       *
-       * - Ending in `entry` (entry 100% = the element's bottom edge reaching
-       *   the viewport's bottom edge) finishes the fade while the block is
-       *   still hugging the bottom of the screen. Technically correct,
-       *   practically invisible — you never catch it.
-       * - Ending in `cover` lets the fade play while the block travels up into
-       *   reading position, which is what actually reads as an animation. The
-       *   catch is that an element at the very bottom of a document can never
-       *   reach a late `cover` percentage, and would stay half-transparent for
-       *   good. 32% is early enough that the site footer below the last
-       *   section guarantees completion — verified against real layout at
-       *   maximum scroll on every page, which is the only way to know.
-       *
-       * Only short blocks get `.reveal`: on an element taller than the
-       * viewport the fade stretches over its whole height and drags, so tall
-       * containers reveal their heading instead of themselves.
-       */
-      .reveal {
-        animation: reveal linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 32%;
-      }
-
-      /* Children of a .reveal-group stagger as the group scrolls into view. */
-      .reveal-group > * {
-        animation: reveal linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 30%;
-      }
-      .reveal-group > *:nth-child(2) {
-        animation-range: entry 0% cover 36%;
-      }
-      .reveal-group > *:nth-child(3) {
-        animation-range: entry 0% cover 42%;
-      }
-      .reveal-group > *:nth-child(n + 4) {
-        animation-range: entry 0% cover 48%;
-      }
-    }
+  .accent-field {
+    animation: drift 26s ease-in-out infinite;
+    will-change: transform;
   }
+}
+
+/* --- Links and chips ------------------------------------------------------ */
+
+/*
+ * The nav underline sweeps in from the left and out to the right, which reads
+ * as a direction rather than a blink. `focus-visible` gets the same treatment,
+ * so a keyboard user sees what a mouse user sees.
+ */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+/* An arrow that moves when the link it belongs to is hovered. */
+.arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .arrow {
+  transform: translateX(4px);
+}
+
+/*
+ * Skill chips lift under the cursor. Two pixels, which is enough to tell a
+ * reader the grid is a surface rather than a picture, and not enough to make
+ * a 40-chip section twitch.
+ */
+#stack li li,
+#stack .core-skills li {
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+#stack li li:hover,
+#stack .core-skills li:hover {
+  transform: translateY(-2px);
 }

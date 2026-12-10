@@ -7,10 +7,6 @@ const step: ProcessStepData = {
   index: '01',
   title: 'Le premier réflexe était le mauvais',
   body: ['Un premier paragraphe.', 'Un second paragraphe.'],
-  detail: {
-    heading: 'Ce que ça a changé',
-    bullets: ['Premier point', 'Second point'],
-  },
 };
 
 describe('<ProcessStep />', () => {
@@ -27,24 +23,30 @@ describe('<ProcessStep />', () => {
     }
   });
 
-  it('renders the detail callout when present', () => {
+  it('renders the decision table when the step has one', () => {
     render(
+      <ol>
+        <ProcessStep
+          step={{
+            ...step,
+            table: {
+              headers: ['Option', 'Atout', 'Pourquoi je ne l’ai pas prise'],
+              rows: [['Une option', 'Son atout', 'Sa raison']],
+            },
+          }}
+        />
+      </ol>,
+    );
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByText('Une option')).toBeInTheDocument();
+  });
+
+  it('renders nothing but the prose when there is no table', () => {
+    const { container } = render(
       <ol>
         <ProcessStep step={step} />
       </ol>,
     );
-    expect(screen.getByText(step.detail!.heading)).toBeInTheDocument();
-    for (const bullet of step.detail!.bullets) {
-      expect(screen.getByText(bullet)).toBeInTheDocument();
-    }
-  });
-
-  it('omits the callout block when there is no detail', () => {
-    const { queryByText } = render(
-      <ol>
-        <ProcessStep step={{ ...step, detail: undefined }} />
-      </ol>,
-    );
-    expect(queryByText(step.detail!.heading)).not.toBeInTheDocument();
+    expect(container.querySelector('table')).toBeNull();
   });
 });

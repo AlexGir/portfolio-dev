@@ -36,7 +36,7 @@ export function Section({ id, eyebrow, title, lead, children }: SectionProps) {
             <span aria-hidden="true" />
           )}
 
-          <div className="reveal">
+          <div>
             <h2 id={`${id}-title`} className="display-lg font-display">
               {title}
             </h2>

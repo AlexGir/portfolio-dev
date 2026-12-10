@@ -6,24 +6,29 @@ import { Container } from './ui/container';
 import { ThemeToggle } from './theme-toggle';
 
 /**
- * Work comes first: a technical recruiter landing here should reach a case
- * study before anything else. The header CTA is GitHub rather than a CV, since
- * for this profile the readable artefact is the code.
+ * The nav mirrors the page order, because the page is a single document and a
+ * nav that reorders it makes the reader lose their place. Skills first: it is
+ * the section a technical recruiter checks before deciding to read on.
+ *
+ * Contact is the CTA rather than a nav link, so the one action a recruiter
+ * takes stays reachable from any scroll position without being listed twice.
  */
 const NAV = [
-  { href: '/#work', label: 'Projets' },
-  { href: '/#stack', label: 'Stack' },
+  { href: '/#stack', label: 'Compétences' },
   { href: '/#parcours', label: 'Parcours' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#work', label: 'Projets' },
 ] as const;
-
-const GITHUB = 'https://github.com/AlexGir';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-rule bg-bg/85 backdrop-blur">
+      {/* Reading progress, drawn on the header's own rule. Pure CSS: see
+          `.progress-bar` in globals.css. Decorative, so it is hidden from
+          assistive technology rather than announced as a value. */}
+      <div aria-hidden="true" className="progress-bar" />
+
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" className="font-display text-lg tracking-tight whitespace-nowrap">
           alex<span className="text-accent-text dark:text-accent">.fullStack</span>
@@ -34,22 +39,19 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="eyebrow text-muted transition-colors hover:text-fg"
+              className="eyebrow link-underline text-muted transition-colors hover:text-fg"
             >
               {item.label}
             </Link>
           ))}
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noreferrer"
-            data-umami-event="reseau-ouvert"
-            data-umami-event-reseau="GitHub"
+          <Link
+            href="/#contact"
+            data-umami-event="cta-contact"
             data-umami-event-source="header"
             className="eyebrow bg-accent-strong px-3.5 py-2 text-accent-fg transition-transform duration-200 hover:-translate-y-0.5"
           >
-            GitHub ↗
-          </a>
+            Me contacter
+          </Link>
           <ThemeToggle />
         </nav>
 
@@ -85,18 +87,15 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/#contact"
               onClick={() => setOpen(false)}
-              data-umami-event="reseau-ouvert"
-              data-umami-event-reseau="GitHub"
+              data-umami-event="cta-contact"
               data-umami-event-source="menu-mobile"
               className="py-2 text-sm font-medium text-accent-text dark:text-accent"
             >
-              Voir mon GitHub ↗
-            </a>
+              Me contacter
+            </Link>
           </Container>
         </nav>
       ) : null}

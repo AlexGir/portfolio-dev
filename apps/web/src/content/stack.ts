@@ -5,6 +5,27 @@ export interface StackArea {
 }
 
 /**
+ * The ten technologies to put in front of someone who reads for eight seconds.
+ *
+ * Not a ranking and not everything: the subset used on a real project in the
+ * last two years, which is what the rest of the page then backs up. Each entry
+ * must also appear in an area below, and a test enforces it, so this list can
+ * never drift into claiming something the stack does not.
+ */
+export const coreSkills: string[] = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Node.js',
+  'Express',
+  'PostgreSQL',
+  'Prisma',
+  'Tailwind CSS',
+  'Docker',
+  'Vitest',
+];
+
+/**
  * Grouped so the section reads as capabilities rather than a keyword dump, and
  * ordered the way a technical reader scans it: the code first, then what keeps
  * it alive in production, and the product/design background last, where it
@@ -48,11 +69,12 @@ export const stackAreas: StackArea[] = [
       'TypeScript strict',
       'ESLint / Prettier',
       'Revue de code',
+      'Git',
     ],
   },
   {
     title: 'Infra & déploiement',
-    summary: "Je livre jusqu'au serveur : image, reverse proxy, CI, mesure.",
+    summary: 'De quoi mettre en ligne et exploiter ce que je développe.',
     skills: [
       'Docker',
       'Docker Compose',

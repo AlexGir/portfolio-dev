@@ -1,39 +1,68 @@
 import { Section } from '../ui/section';
-import { stackAreas } from '@/content/stack';
+import { coreSkills, stackAreas } from '@/content/stack';
 
+/**
+ * The section this version of the site is built around: the technologies, up
+ * front and dense enough to be read in one pass.
+ *
+ * Two levels on purpose. The top band is the shortlist a recruiter matches
+ * against a job description in a few seconds; the grid below it is the same
+ * claim broken down by area, so the shortlist is backed rather than asserted.
+ * No per-area counters and no prose beyond one line each: this is a skills
+ * table, and the case studies are where the depth belongs.
+ */
 export function Stack() {
   return (
     <Section
       id="stack"
-      eyebrow="Ce que je fais"
-      title="Stack"
-      lead="Ce sur quoi j'interviens concrètement, du schéma de base de données jusqu'au serveur qui sert la page."
+      eyebrow="Stack"
+      title="Compétences"
+      lead="Ce sur quoi j'interviens concrètement, côté interface comme côté serveur."
     >
-      <ul className="reveal-group">
+      <div className="core-skills">
+        <p className="eyebrow text-muted">Au quotidien</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {coreSkills.map((skill) => (
+            <li
+              key={skill}
+              className="border-2 border-accent px-3.5 py-1.5 font-mono text-xs tracking-wide text-fg"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul className="areas mt-12 grid gap-px bg-border sm:grid-cols-2">
         {stackAreas.map((area, index) => (
           <li
             key={area.title}
-            className="grid gap-x-8 gap-y-3 border-t border-border py-7 first:border-t-0 first:pt-0 sm:grid-cols-[3rem_minmax(0,1fr)]"
+            // An odd number of areas would leave the last cell showing the
+            // border colour through the 1px grid gap, so the last one spans
+            // both columns. Same device as the recommendations grid.
+            className={`bg-bg p-6 ${
+              index === stackAreas.length - 1 && stackAreas.length % 2 === 1 ? 'sm:col-span-2' : ''
+            }`}
           >
-            <span className="numeral text-sm text-accent-text dark:text-accent" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
+            <h3 className="flex items-center gap-2.5 font-display text-lg">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--ink)]"
+              />
+              {area.title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{area.summary}</p>
 
-            <div>
-              <h3 className="font-display text-xl sm:text-2xl">{area.title}</h3>
-              <p className="mt-1.5 max-w-xl text-muted">{area.summary}</p>
-
-              <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
-                {area.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="border border-border px-2.5 py-1 font-mono text-[0.6875rem] tracking-wide text-fg/75"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-1.5">
+              {area.skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="border border-border px-2.5 py-1 font-mono text-[0.6875rem] tracking-wide text-fg/75"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ul>

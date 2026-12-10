@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { stackAreas } from './stack';
-import { journey } from './journey';
+import { coreSkills, stackAreas } from './stack';
+import { education, positions } from './experience';
+import { projects } from './projects';
+import { caseStudies } from './case-studies';
 import { testimonials } from './testimonials';
 import { faq } from './faq';
 
@@ -24,24 +26,100 @@ describe('stack content', () => {
     const duplicates = all.filter((skill, i) => all.indexOf(skill) !== i);
     expect(duplicates, `duplicated skills: ${duplicates.join(', ')}`).toEqual([]);
   });
+
+  it('backs every shortlisted skill with an area', () => {
+    // The shortlist is the first thing read on the page, so it must never
+    // claim a technology the detailed stack does not. Containment rather than
+    // equality, because an area may qualify the entry ("Next.js (App Router)").
+    const all = stackAreas.flatMap((area) => area.skills);
+    for (const skill of coreSkills) {
+      const backing = all.filter((entry) => entry.includes(skill) || skill.includes(entry));
+      expect(backing.length, `${skill} is in no area`).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps the shortlist short enough to be read in one glance', () => {
+    expect(coreSkills.length).toBeGreaterThan(4);
+    expect(coreSkills.length).toBeLessThanOrEqual(12);
+    expect(new Set(coreSkills).size).toBe(coreSkills.length);
+  });
 });
 
-describe('journey content', () => {
-  it('gives every entry a period, a title and a body', () => {
-    expect(journey.length).toBeGreaterThan(0);
-    for (const entry of journey) {
-      expect(entry.period).not.toBe('');
-      expect(entry.title).not.toBe('');
-      expect(entry.body.length).toBeGreaterThan(0);
-      for (const paragraph of entry.body) {
-        expect(paragraph.length).toBeGreaterThan(40);
+describe('experience content', () => {
+  it('gives every position a period, a role, an employer and what was built', () => {
+    expect(positions.length).toBeGreaterThan(0);
+    for (const position of positions) {
+      expect(position.period).not.toBe('');
+      expect(position.role).not.toBe('');
+      expect(position.org).not.toBe('');
+      expect(position.context.length).toBeGreaterThan(20);
+      expect(position.bullets.length, `${position.org} has no bullets`).toBeGreaterThan(1);
+      expect(position.tags.length, `${position.org} has no stack`).toBeGreaterThan(1);
+      for (const bullet of position.bullets) {
+        // A one-word bullet on a CV is a keyword, and keywords belong in tags.
+        expect(bullet.length).toBeGreaterThan(40);
       }
     }
   });
 
-  it('has unique titles, so two entries never read as the same job', () => {
-    const titles = journey.map((entry) => entry.title);
-    expect(new Set(titles).size).toBe(titles.length);
+  it('never repeats the same role at the same employer', () => {
+    const keys = positions.map((position) => `${position.org} · ${position.role}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('gives every diploma an institution and a line of detail', () => {
+    expect(education.length).toBeGreaterThan(0);
+    for (const entry of education) {
+      expect(entry.period).not.toBe('');
+      expect(entry.title).not.toBe('');
+      expect(entry.org).not.toBe('');
+      expect(entry.detail.length).toBeGreaterThan(40);
+    }
+  });
+});
+
+describe('projects content', () => {
+  it('describes every project without turning it into a case study', () => {
+    expect(projects.length).toBeGreaterThan(0);
+    for (const project of projects) {
+      expect(project.name).not.toBe('');
+      expect(project.period).not.toBe('');
+      expect(project.context).not.toBe('');
+      expect(project.stack.length, `${project.name} has no stack`).toBeGreaterThan(1);
+      expect(project.summary.length).toBeGreaterThan(60);
+      // Two sentences at most. A third one is the case study leaking back in.
+      expect(project.summary.split('. ').length, `${project.name} runs long`).toBeLessThan(4);
+    }
+  });
+
+  it('either links the project or says in one line why it cannot', () => {
+    for (const project of projects) {
+      const hasLinks = (project.links ?? []).length > 0;
+      expect(hasLinks || Boolean(project.note), `${project.name}: silent about its code`).toBe(
+        true,
+      );
+      for (const link of project.links ?? []) {
+        expect(link.href).toMatch(/^https:\/\//);
+        expect(link.label).not.toBe('');
+      }
+    }
+  });
+
+  it('points every case study reference at a published study', () => {
+    const slugs = caseStudies.map((study) => study.slug);
+    for (const project of projects) {
+      if (!project.caseStudy) continue;
+      expect(slugs, `${project.name} points at a missing study`).toContain(project.caseStudy);
+    }
+  });
+
+  it('publishes no case study that no project points at', () => {
+    const referenced = projects.flatMap((project) =>
+      project.caseStudy ? [project.caseStudy] : [],
+    );
+    for (const study of caseStudies) {
+      expect(referenced, `${study.slug} is unreachable from the page`).toContain(study.slug);
+    }
   });
 });
 

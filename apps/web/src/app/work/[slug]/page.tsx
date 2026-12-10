@@ -31,9 +31,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
-  const index = caseStudies.findIndex((c) => c.slug === study.slug);
-  const previous = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length]!;
-  const next = caseStudies[(index + 1) % caseStudies.length]!;
+  const others = caseStudies.filter((candidate) => candidate.slug !== study.slug);
 
   return (
     <>
@@ -43,11 +41,11 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           <header className="grain relative overflow-hidden border-b-2 border-rule">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-48 -right-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
+              className="accent-field pointer-events-none absolute -top-48 -right-40 -z-10 h-[38rem] w-[38rem] rounded-full bg-accent opacity-[0.13] blur-3xl dark:opacity-25"
             />
             <Container className="py-14 sm:py-20">
-              <Link href="/work" className="eyebrow text-muted transition-colors hover:text-fg">
-                ← Tous les projets
+              <Link href="/#work" className="eyebrow text-muted transition-colors hover:text-fg">
+                ← Retour aux projets
               </Link>
 
               <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -127,7 +125,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
               ) : null}
             </section>
 
-            <div className="reveal-group mt-20 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+            <div className="mt-20 grid gap-x-12 gap-y-10 lg:grid-cols-2">
               <div>
                 <h2 className="eyebrow text-accent-text dark:text-accent">Le problème</h2>
                 <div className="mt-5 space-y-4 leading-relaxed text-fg/85">
@@ -152,7 +150,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
             <div className="rule-strong mt-20 pt-12">
               <p className="eyebrow text-accent-text dark:text-accent">Démarche</p>
-              <p className="display-md reveal mt-5 max-w-3xl font-display">{study.approachIntro}</p>
+              <p className="display-md mt-5 max-w-3xl font-display">{study.approachIntro}</p>
               <ul className="mt-8 flex flex-wrap gap-x-3 gap-y-2">
                 {study.methods.map((method) => (
                   <li
@@ -188,7 +186,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
             <ReadTracker slug={study.slug} />
 
             <div className="mt-16">
-              <CaseStudyNav previous={previous} next={next} />
+              <CaseStudyNav others={others} />
             </div>
           </Container>
         </article>
