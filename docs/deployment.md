@@ -10,21 +10,28 @@ et d'autres projets. Ce stack s'y ajoute sans rien déplacer.
 
 ## 0. Où en est la mise en ligne
 
-Rien ne tourne encore : `dev.alexandregiraud.tech` arrive bien sur le VPS mais la poignée
-de main TLS échoue, parce que Traefik n'a ni route ni certificat pour un service qui
-n'existe pas. État constaté le 10 décembre 2026 :
+**Le site est en ligne et le déploiement est automatique depuis le 10 décembre 2026.** Un
+push sur `main` reconstruit et relance la pile sur le VPS sans intervention. Les sections
+qui suivent décrivent l'installation initiale, déjà faite : elles servent de référence, et
+à refaire l'opération sur un autre serveur.
 
-| Étape                           | État                                  |
-| ------------------------------- | ------------------------------------- |
-| DNS `dev`                       | fait, répond `72.61.195.193`          |
-| DNS `api.dev`                   | **manquant**, le domaine n'existe pas |
-| `/opt/portfolio-dev` sur le VPS | à créer, §2                           |
-| `infra/.env`                    | à écrire, §3                          |
-| Secrets et variable GitHub      | aucun défini, §4                      |
+| Étape                           | État                                             |
+| ------------------------------- | ------------------------------------------------ |
+| DNS `dev` et `api.dev`          | faits, les deux répondent `72.61.195.193`        |
+| `/opt/portfolio-dev` sur le VPS | installé, `infra/.env` en place                  |
+| Site                            | en service, `https://dev.alexandregiraud.tech`   |
+| API                             | en service, `/health` répond 200                 |
+| Secrets et variable GitHub      | les trois secrets et `DEPLOY_ENABLED` sont posés |
+| Formulaire de contact           | **pas encore configuré**, répond 503, voir §5    |
+| Mesure d'audience               | **pas encore configurée**, voir §6               |
 
-L'ordre compte sur un point : le job `deploy` fait `git reset --hard origin/main`, et la
-première installation clone `main`. Fusionner d'abord ce qui doit être en ligne, déployer
-ensuite, sinon la première version publiée est l'ancienne et il faut recommencer.
+Les deux dernières lignes sont facultatives et sans effet sur le reste : le formulaire
+affiche l'adresse directe tant que Resend n'est pas renseigné, et aucun script de suivi
+n'est chargé tant qu'Umami ne l'est pas.
+
+Un point d'ordre, pour une réinstallation : le job `deploy` fait `git reset --hard
+origin/main` et la première installation clone `main`. Fusionner d'abord ce qui doit être
+en ligne, déployer ensuite, sinon la première version publiée est l'ancienne.
 
 ## 1. DNS
 
@@ -38,9 +45,8 @@ Deux enregistrements A vers l'IP du VPS, chez le registrar du domaine :
 Let's Encrypt délivre sans problème pour un sous-domaine de troisième niveau comme
 `api.dev.alexandregiraud.tech` (ce n'est pas un certificat joker).
 
-`dev` est déjà en place. Il ne reste que `api.dev`, sans quoi le conteneur `api` démarrera
-mais restera injoignable, et le formulaire de contact échouera depuis le navigateur alors
-que le site s'affichera normalement.
+Les deux sont en place. Sans `api.dev`, le conteneur `api` démarre mais reste injoignable,
+et le formulaire échoue depuis le navigateur alors que le site s'affiche normalement.
 
 Vérifier avant d'aller plus loin, sinon l'émission du certificat échouera :
 
